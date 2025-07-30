@@ -1,6 +1,6 @@
 import Hero from "./components/Hero"
-import WearYourStory from "./components/WearYourStory"
-import FeatureCarousel from "./components/FeatureCarousel"
+import AboutSection from "./components/WearYourStory"
+import SkillsCarousel from "./components/FeatureCarousel"
 import PortfolioGrid from "./components/PortfolioGrid"
 import Timeline from "./components/Timeline"
 import Marquee from "./components/Marquee"
@@ -11,8 +11,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <WearYourStory />
-      <FeatureCarousel />
+      <AboutSection />
+      <div id="skills">
+        <SkillsCarousel />
+      </div>
       <PortfolioGrid />
       <Timeline />
       <Marquee />

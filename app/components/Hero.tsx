@@ -13,7 +13,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-gradient">Flowers & Saints</span>
+            <span className="text-gradient">Dollar Gill</span>
           </motion.h1>
           <motion.p
             className="mt-6 text-lg leading-8 text-muted-foreground"
@@ -21,8 +21,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Where minimal design meets floral artistry. We craft elegant experiences that inspire and elevate your
-            space.
+            Full-Stack Developer & UI/UX Designer. I craft elegant digital experiences that solve real problems and 
+            delight users through thoughtful design and clean code.
           </motion.p>
           <motion.div
             className="mt-10 flex items-center gap-x-6"
@@ -31,20 +31,16 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <a
-              href="https://www.flowersandsaints.com.au"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#work"
               className="apple-button"
             >
-              Explore Our Work
+              View My Work
             </a>
             <a
-              href="https://www.flowersandsaints.com.au"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               className="text-sm font-semibold leading-6 text-foreground"
             >
-              Learn more <span aria-hidden="true">→</span>
+              Get in touch <span aria-hidden="true">→</span>
             </a>
           </motion.div>
         </div>
@@ -56,8 +52,8 @@ export default function Hero() {
         >
           <div className="relative">
             <img
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/creative-SW6QDQbcVuwPgb6a2CYtYmRbsJa4k1.png"
-              alt="Flowers & Saints design concept"
+              src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Developer workspace"
               width={600}
               height={600}
               className="w-[500px] rounded-2xl shadow-xl ring-1 ring-gray-900/10"

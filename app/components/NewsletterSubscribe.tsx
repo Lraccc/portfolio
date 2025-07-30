@@ -30,7 +30,7 @@ export default function NewsletterSubscribe() {
       console.log(values)
       setIsSubmitting(false)
       form.reset()
-      alert("Thank you for subscribing to our newsletter!")
+      alert("Thank you for subscribing! You'll receive updates about my latest projects and insights.")
     }, 2000)
   }
 
@@ -43,9 +43,9 @@ export default function NewsletterSubscribe() {
           transition={{ duration: 0.8 }}
           className="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-3xl p-8 shadow-lg"
         >
-          <h2 className="text-2xl font-bold text-foreground mb-4 text-center">Stay Inspired</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4 text-center">Stay Updated</h2>
           <p className="text-muted-foreground mb-6 text-center">
-            Subscribe to our newsletter for the latest updates on minimal design and floral artistry.
+            Subscribe to get notified about my latest projects, blog posts, and development insights.
           </p>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

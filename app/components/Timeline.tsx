@@ -5,46 +5,46 @@ import { motion, useScroll, useTransform, useSpring, useInView } from "framer-mo
 
 const timelineEvents = [
   {
-    year: 2018,
-    title: "Flowers & Saints Founded",
-    description: "Our journey began with a passion for minimal design and floral artistry.",
-    details:
-      "Founded by Jane Doe and John Smith, Flowers & Saints started as a small studio in Sydney's Surry Hills, combining their love for minimalist design and botanical beauty.",
-  },
-  {
-    year: 2019,
-    title: "First Major Exhibition",
-    description: "Showcased our unique blend of digital art and floral arrangements at the Sydney Design Festival.",
-    details:
-      "Our exhibition 'Digital Bloom' attracted over 10,000 visitors and received critical acclaim for its innovative approach to merging technology with natural elements.",
-  },
-  {
     year: 2020,
-    title: "Launch of Online Store",
-    description: "Expanded our reach by bringing our creations to the digital world.",
+    title: "Started Programming Journey",
+    description: "Began learning web development with HTML, CSS, and JavaScript.",
     details:
-      "In response to global changes, we pivoted to e-commerce, offering our unique designs and virtual floral workshops to a worldwide audience.",
+      "Started with online courses and tutorials, building my first websites and discovering my passion for creating digital experiences that solve real problems.",
   },
   {
     year: 2021,
-    title: "Collaboration with Top Brands",
-    description: "Partnered with leading lifestyle brands to create exclusive collections.",
+    title: "First Freelance Projects",
+    description: "Completed my first client projects, focusing on small business websites.",
     details:
-      "Our collaborations included limited edition prints with Australian fashion label Zimmermann and a bespoke fragrance line with Aesop.",
+      "Built responsive websites for local businesses, learning the importance of user experience and client communication while honing my technical skills.",
   },
   {
     year: 2022,
-    title: "International Recognition",
-    description: "Received the prestigious International Floral Design Award.",
+    title: "Full-Stack Development",
+    description: "Expanded into backend development with Node.js and database management.",
     details:
-      "Our 'Ethereal Echoes' installation, which combined holographic projections with live flowers, won the gold medal at the Chelsea Flower Show.",
+      "Learned server-side technologies, API development, and database design, enabling me to build complete web applications from concept to deployment.",
   },
   {
     year: 2023,
-    title: "Expansion to Physical Stores",
-    description: "Opened our first flagship store in the heart of Sydney.",
+    title: "React & Modern Frameworks",
+    description: "Mastered React, Next.js, and modern development workflows.",
     details:
-      "Our Bondi Beach location features an immersive retail experience, blending digital installations with a curated selection of floral arrangements and lifestyle products.",
+      "Specialized in React ecosystem, learning state management, testing, and deployment strategies while building complex single-page applications.",
+  },
+  {
+    year: 2024,
+    title: "UI/UX Design Focus",
+    description: "Expanded into design, learning Figma and user-centered design principles.",
+    details:
+      "Developed skills in user research, prototyping, and design systems, allowing me to create more intuitive and visually appealing applications.",
+  },
+  {
+    year: 2025,
+    title: "Full-Stack Portfolio",
+    description: "Building comprehensive portfolio showcasing end-to-end development skills.",
+    details:
+      "Currently working on diverse projects that demonstrate my ability to handle everything from initial design concepts to production deployment and maintenance.",
   },
 ]
 
@@ -57,14 +57,10 @@ const FlowerIcon = ({ progress }: { progress: number }) => (
     style={{ transform: `scale(${progress})` }}
   >
     <path
-      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
       stroke="currentColor"
       strokeWidth="2"
-    />
-    <path
-      d="M12 8C12 8 14 10 14 12C14 14 12 16 12 16C12 16 10 14 10 12C10 10 12 8 12 8Z"
-      stroke="currentColor"
-      strokeWidth="2"
+      fill="currentColor"
     />
   </svg>
 )
@@ -92,8 +88,8 @@ export default function Timeline() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Our Journey</h2>
-          <p className="mt-4 text-lg text-muted-foreground">The evolution of Flowers & Saints through the years</p>
+          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">My Journey</h2>
+          <p className="mt-4 text-lg text-muted-foreground">The evolution of my development career and key milestones</p>
         </motion.div>
 
         <div className="relative">
@@ -103,7 +99,7 @@ export default function Timeline() {
             style={{ scaleY: scaleX }}
           />
 
-          {/* Flower icon */}
+          {/* Star icon */}
           <motion.div
             className="sticky top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-primary"
             style={{ y: useTransform(scrollYProgress, [0, 1], [0, 100]) }}

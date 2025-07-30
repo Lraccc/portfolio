@@ -13,8 +13,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
-  phoneNumber: z.string().min(10, { message: "Please enter a valid phone number." }),
-  budget: z.string().min(1, { message: "Please enter your budget." }),
+  company: z.string().optional(),
+  projectType: z.string().min(1, { message: "Please select a project type." }),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 })
 
@@ -26,8 +26,8 @@ export default function ContactForm() {
     defaultValues: {
       name: "",
       email: "",
-      phoneNumber: "",
-      budget: "",
+      company: "",
+      projectType: "",
       message: "",
     },
   })
@@ -39,12 +39,12 @@ export default function ContactForm() {
       console.log(values)
       setIsSubmitting(false)
       form.reset()
-      alert("Thank you for your message. We'll get back to you soon!")
+      alert("Thank you for your message. I'll get back to you soon!")
     }, 2000)
   }
 
   return (
-    <section className="bg-background py-20">
+    <section id="contact" className="bg-background py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -52,9 +52,9 @@ export default function ContactForm() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">Get in Touch</h2>
+          <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">Let's Work Together</h2>
           <p className="text-lg text-muted-foreground">
-            We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.
+            Have a project in mind? I'd love to hear about it. Let's discuss how we can bring your ideas to life.
           </p>
         </motion.div>
         <motion.div
@@ -92,12 +92,12 @@ export default function ContactForm() {
               />
               <FormField
                 control={form.control}
-                name="phoneNumber"
+                name="company"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number</FormLabel>
+                    <FormLabel>Company (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="+1 (555) 000-0000" {...field} />
+                      <Input placeholder="Your Company" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -105,12 +105,12 @@ export default function ContactForm() {
               />
               <FormField
                 control={form.control}
-                name="budget"
+                name="projectType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Budget</FormLabel>
+                    <FormLabel>Project Type</FormLabel>
                     <FormControl>
-                      <Input placeholder="$1,000 - $5,000" {...field} />
+                      <Input placeholder="Web Development, Mobile App, UI/UX Design, etc." {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
