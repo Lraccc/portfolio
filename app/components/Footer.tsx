@@ -22,7 +22,7 @@ export default function Footer() {
           ))}
         </nav>
         <p className="mt-10 text-center text-sm leading-5 text-muted-foreground">
-          Designed & Developed with ❤️ by Dollar Gill. © 2025 All rights reserved.
+          Designed & Developed with ❤️ by Carl Janssen Tampus. © 2025 All rights reserved.
         </p>
       </div>
     </footer>
