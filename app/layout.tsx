@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
   title: "Dollar Gill - Full-Stack Developer & Designer",
-  description: "Portfolio of Dollar Gill - Full-Stack Developer specializing in React, Node.js, and modern web technologies",
+  description: "Portfolio of Carl Janssen S. Tampus - Full-Stack Developer specializing in React, Node.js, and modern web technologies",
     generator: 'v0.dev'
 }
 

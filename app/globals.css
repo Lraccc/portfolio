@@ -57,6 +57,42 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+
+  /* Custom scrollbar styles with blue gradient theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1a1a2e; /* Dark background */
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%); /* Blue gradient */
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%); /* Darker blue gradient on hover */
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #1a1a2e; /* Dark background */
+  }
+
+  /* Firefox scrollbar styles */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 #1a1a2e; /* Blue thumb, dark track */
+  }
+
+  /* Smooth scrolling for the entire page */
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .apple-button {
