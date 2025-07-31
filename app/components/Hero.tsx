@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import CursorTrail from "./CursorTrail"
 
 const FloatingObjects = () => {
   const objects = Array.from({ length: 15 }, (_, i) => ({
@@ -92,6 +93,7 @@ const FloatingObjects = () => {
 export default function Hero() {
   return (
     <div className="relative isolate overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
+      <CursorTrail />
       <FloatingObjects />
       <div className="mx-auto max-w-7xl px-6 py-20 lg:flex lg:items-center lg:gap-x-10 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-lg lg:flex-shrink-0">
