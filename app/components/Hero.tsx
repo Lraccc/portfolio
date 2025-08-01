@@ -135,34 +135,18 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div
-          className="mx-auto mt-16 lg:mt-0"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+            className="mx-auto mt-16 lg:mt-0"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <div className="relative group">
-            <motion.div
-              className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-blue-500/20 rounded-3xl blur-xl"
-              animate={{
-                scale: [1, 1.05, 1],
-                rotate: [0, 1, -1, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+          <div className="relative">
             <img
-              src="/3dImages/laptop/Notebook Low poly_2.PNG"
-              alt="3D Laptop Model - Developer Workspace"
-              width={600}
-              height={600}
-              className="relative w-[500px] rounded-2xl shadow-2xl ring-1 ring-primary/20 group-hover:scale-105 transition-transform duration-500 ease-out"
-            />
-            <motion.div
-              className="absolute inset-0 rounded-2xl bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              initial={false}
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/creative-SW6QDQbcVuwPgb6a2CYtYmRbsJa4k1.png"
+                alt="Flowers & Saints design concept"
+                width={600}
+                height={600}
+                className="w-[500px] rounded-2xl shadow-xl ring-1 ring-gray-900/10"
             />
           </div>
         </motion.div>
