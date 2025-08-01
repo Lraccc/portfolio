@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import CursorTrail from "./CursorTrail"
+import Laptop3D from "@/app/components/Laptop3D";
 
 const FloatingObjects = () => {
   const objects = Array.from({ length: 15 }, (_, i) => ({
@@ -141,13 +142,8 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.6 }}
         >
           <div className="relative">
-            <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/creative-SW6QDQbcVuwPgb6a2CYtYmRbsJa4k1.png"
-                alt="Flowers & Saints design concept"
-                width={600}
-                height={600}
-                className="w-[500px] rounded-2xl shadow-xl ring-1 ring-gray-900/10"
-            />
+            
+            <Laptop3D />
           </div>
         </motion.div>
       </div>
