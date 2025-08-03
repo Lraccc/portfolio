@@ -45,7 +45,7 @@ const projects = [
     id: 6,
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
+    imageUrl: "/ProjImages/portfolio.png",
     category: "UI/UX",
   },
   {
