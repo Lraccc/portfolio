@@ -8,8 +8,8 @@ import type React from "react"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Carl Janssen Tampus - Full-Stack Developer & Designer",
-  description: "Portfolio of Carl Janssen S. Tampus - Full-Stack Developer specializing in React, Node.js, and modern web technologies",
+  title: "Carl Janssen Tampus - Front End Developer",
+  description: "Portfolio of Carl Janssen S. Tampus - Front End Developer specializing in React, Node.js, and modern web technologies",
     generator: 'v0.dev'
 }
 

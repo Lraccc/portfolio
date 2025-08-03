@@ -31,17 +31,17 @@ function LaptopModel() {
     <primitive 
       ref={meshRef}
       object={scene} 
-      scale={[0.5, 0.5, 0.5]}
-      position={[0, -0.5, 0]}
+      scale={[0.7, 0.7, 0.7]}
+      position={[0, -0.7, 0]}
     />
   )
 }
 
 export default function Laptop3D() {
   return (
-    <div className="w-[400px] h-[400px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-900/10">
+    <div className="w-[900px] h-[600px] rounded-2xl overflow-visible">
       <Canvas
-        camera={{ position: [0, 0, 4], fov: 50 }}
+        camera={{ position: [0, 1.5, 5], fov: 45 }}
         shadows
         gl={{ antialias: true, alpha: true }}
       >
@@ -55,7 +55,7 @@ export default function Laptop3D() {
           shadow-mapSize-height={2048}
         />
         <pointLight position={[-10, -10, -5]} intensity={0.5} />
-        
+
         {/* 3D Model */}
         <LaptopModel />
         
