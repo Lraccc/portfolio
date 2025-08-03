@@ -8,9 +8,13 @@ import type React from "react"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Carl Janssen Tampus - Front End Developer",
+  title: "Carl Janssen Tampus - Portfolio",
   description: "Portfolio of Carl Janssen S. Tampus - Front End Developer specializing in React, Node.js, and modern web technologies",
-    generator: 'v0.dev'
+  generator: 'v0.dev',
+  icons: {
+    icon: '/profile-logo.svg',
+    apple: '/profile-logo.svg',
+  }
 }
 
 export default function RootLayout({

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useTheme } from "next-themes"
 import { motion } from "framer-motion"
 import { MoonIcon, SunIcon, ArrowDownTrayIcon } from "@heroicons/react/24/outline"
@@ -22,7 +23,13 @@ export default function Header() {
       <nav className="mx-auto flex max-w-[95vw] items-center justify-between p-6 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5">
-            <span className="text-xl font-bold text-foreground">Carl Tampus</span>
+            <Image
+                src="/profile-logo.png"
+                alt="Carl Tampus Logo"
+                width={40}
+                height={40}
+                className="rounded-full"
+            />
           </Link>
         </div>
         <div className="flex gap-x-12">
