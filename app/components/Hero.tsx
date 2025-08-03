@@ -96,7 +96,7 @@ export default function Hero() {
     <div className="relative isolate overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
       <CursorTrail />
       <FloatingObjects />
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:flex lg:items-center lg:gap-x-10 lg:px-8">
+      <div className="mx-auto max-w-[95vw] px-6 py-20 lg:flex lg:items-center lg:justify-between lg:gap-x-10 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-lg lg:flex-shrink-0">
           <motion.h1
             className="mt-10 text-4xl font-bold tracking-tight text-foreground sm:text-6xl"
@@ -136,13 +136,12 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div
-            className="mx-auto mt-16 lg:mt-0"
+            className="mt-16 lg:mt-0 lg:flex-1 flex justify-end"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <div className="relative">
-            
+          <div className="lg:mr-0 w-full overflow-visible">
             <Laptop3D />
           </div>
         </motion.div>

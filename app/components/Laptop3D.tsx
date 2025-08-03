@@ -31,7 +31,7 @@ function LaptopModel() {
     <primitive 
       ref={meshRef}
       object={scene} 
-      scale={[0.7, 0.7, 0.7]}
+      scale={[0.68, 0.68, 0.68]}
       position={[0, -0.7, 0]}
     />
   )
@@ -39,7 +39,7 @@ function LaptopModel() {
 
 export default function Laptop3D() {
   return (
-    <div className="w-[900px] h-[600px] rounded-2xl overflow-visible">
+    <div className="w-full h-[700px] rounded-2xl overflow-visible">
       <Canvas
         camera={{ position: [0, 1.5, 5], fov: 45 }}
         shadows
