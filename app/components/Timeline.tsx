@@ -5,46 +5,46 @@ import { motion, useScroll, useTransform, useSpring, useInView } from "framer-mo
 
 const timelineEvents = [
   {
-    year: 2020,
+    year: 2022,
+    title: "Studied at Cebu Institute of Technology – University",
+    description: "Course taken: Bachelor of Science in Information Technology (BSIT)",
+    details:
+      "Pursuing a comprehensive education in IT, covering both theoretical foundations and practical skills in web development, programming, and systems management.",
+  },
+  {
+    year: 2023,
     title: "Started Programming Journey",
-    description: "Began learning web development with HTML, CSS, and JavaScript.",
+    description: "CBegan learning web development with HTML, CSS, and JavaScript.",
     details:
       "Started with online courses and tutorials, building my first websites and discovering my passion for creating digital experiences that solve real problems.",
   },
   {
-    year: 2021,
-    title: "First Freelance Projects",
-    description: "Completed my first client projects, focusing on small business websites.",
-    details:
-      "Built responsive websites for local businesses, learning the importance of user experience and client communication while honing my technical skills.",
-  },
-  {
-    year: 2022,
+    year: 2024,
     title: "Full-Stack Development",
     description: "Expanded into backend development with Node.js and database management.",
     details:
       "Learned server-side technologies, API development, and database design, enabling me to build complete web applications from concept to deployment.",
   },
   {
-    year: 2023,
+    year: 2025,
     title: "React & Modern Frameworks",
     description: "Mastered React, Next.js, and modern development workflows.",
     details:
       "Specialized in React ecosystem, learning state management, testing, and deployment strategies while building complex single-page applications.",
   },
   {
-    year: 2024,
-    title: "UI/UX Design Focus",
-    description: "Expanded into design, learning Figma and user-centered design principles.",
+    year: 2026,
+    title: "Graduation and First Job",
+    description: "Graduated with a BS in Information Technology and began my tech career.",
     details:
-      "Developed skills in user research, prototyping, and design systems, allowing me to create more intuitive and visually appealing applications.",
+        "Completed my degree and secured a role as a junior developer, applying my skills in real-world projects, collaborating with teams, and gaining professional experience.",
   },
   {
-    year: 2025,
-    title: "Full-Stack Portfolio",
-    description: "Building comprehensive portfolio showcasing end-to-end development skills.",
+    year: 2027,
+    title: "Growth and Specialization",
+    description: "Focused on professional growth and explored new tech domains.",
     details:
-      "Currently working on diverse projects that demonstrate my ability to handle everything from initial design concepts to production deployment and maintenance.",
+        "Worked on larger projects, deepened my expertise in cloud services and DevOps, and considered certification paths like AWS, Google Cloud, or cybersecurity to expand my impact and career opportunities.",
   },
 ]
 
