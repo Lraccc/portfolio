@@ -21,19 +21,14 @@ const skills = [
   },
   {
     title: "Mobile Development",
-    description: "React Native and responsive web apps for cross-platform experiences.",
+    description: "React Native and Android development for cross-platform mobile apps.",
     icon: "📱",
   },
   {
-    title: "DevOps & Deployment",
-    description: "CI/CD, cloud platforms, and performance optimization strategies.",
-    icon: "🚀",
-  },
-  {
-    title: "Problem Solving",
-    description: "Analytical thinking and creative solutions for complex challenges.",
-    icon: "🧩",
-  },
+    title: "Video Editing",
+    description: "Creating engaging visual content with Capcut and After Effects.",
+    icon: "🎬",
+  }
 ]
 
 export default function SkillsCarousel() {

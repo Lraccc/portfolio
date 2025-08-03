@@ -4,7 +4,21 @@ import { motion } from "framer-motion"
 import CursorTrail from "./CursorTrail"
 import Laptop3D from "@/app/components/Laptop3D";
 
+// Client-side only component to prevent hydration mismatch
+import { useEffect, useState } from 'react'
+
 const FloatingObjects = () => {
+  // Use useState to ensure client-side rendering only
+  const [isClient, setIsClient] = useState(false)
+  
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+  // Only render the content on the client side
+  if (!isClient) return <div className="absolute inset-0"></div>;
+  
+  // Generate objects with random properties
   const objects = Array.from({ length: 15 }, (_, i) => ({
     id: i,
     size: Math.random() * 60 + 20,
@@ -12,6 +26,24 @@ const FloatingObjects = () => {
     y: Math.random() * 100,
     duration: Math.random() * 20 + 10,
     delay: Math.random() * 5,
+  }))
+
+  // Generate triangles with random properties
+  const triangles = Array.from({ length: 8 }, (_, i) => ({
+    id: i,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    duration: Math.random() * 25 + 15,
+    delay: Math.random() * 3,
+  }))
+
+  // Generate squares with random properties
+  const squares = Array.from({ length: 6 }, (_, i) => ({
+    id: i,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    duration: Math.random() * 30 + 20,
+    delay: Math.random() * 4,
   }))
 
   return (
@@ -42,13 +74,13 @@ const FloatingObjects = () => {
       ))}
       
       {/* Additional geometric shapes */}
-      {Array.from({ length: 8 }, (_, i) => (
+      {triangles.map((triangle) => (
         <motion.div
-          key={`triangle-${i}`}
+          key={`triangle-${triangle.id}`}
           className="absolute w-0 h-0 border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-primary/20"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${triangle.left}%`,
+            top: `${triangle.top}%`,
           }}
           animate={{
             x: [0, -80, 120, 0],
@@ -56,8 +88,8 @@ const FloatingObjects = () => {
             rotate: [0, 120, 240, 360],
           }}
           transition={{
-            duration: Math.random() * 25 + 15,
-            delay: Math.random() * 3,
+            duration: triangle.duration,
+            delay: triangle.delay,
             repeat: Infinity,
             ease: "linear",
           }}
@@ -65,13 +97,13 @@ const FloatingObjects = () => {
       ))}
       
       {/* Floating squares */}
-      {Array.from({ length: 6 }, (_, i) => (
+      {squares.map((square) => (
         <motion.div
-          key={`square-${i}`}
+          key={`square-${square.id}`}
           className="absolute w-8 h-8 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-lg backdrop-blur-sm"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${square.left}%`,
+            top: `${square.top}%`,
           }}
           animate={{
             x: [0, 150, -100, 0],
@@ -80,8 +112,8 @@ const FloatingObjects = () => {
             scale: [1, 0.5, 1.5, 1],
           }}
           transition={{
-            duration: Math.random() * 30 + 20,
-            delay: Math.random() * 4,
+            duration: square.duration,
+            delay: square.delay,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -112,8 +144,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Full-Stack Developer & UI/UX Designer. I craft elegant digital experiences that solve real problems and 
-            delight users through thoughtful design and clean code.
+            Hi! I’m Carl Janssen Tampus, a 4th-year IT student at Cebu Institute of Technology - University. I’m passionate about technology, constantly learning, and improving my skills in both frontend and backend development. Beyond coding, I enjoy gaming, cycling, and working on personal projects. I believe in being a well-rounded individual and love tackling challenges head-on, whether it's building software or fixing my motorcycle.
           </motion.p>
           <motion.div
             className="mt-10 flex items-center gap-x-6"
