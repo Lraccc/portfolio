@@ -132,7 +132,7 @@ export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
       aria-label={`Visit ${tech} website`}
     >
       {icon}
-      <span className="ml-2">{tech}</span>
+      <span className="ml-2 text-muted-foreground leading-tight">{tech}</span>
     </a>
   );
 };
