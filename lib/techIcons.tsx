@@ -1,6 +1,6 @@
 import * as SiIcons from 'react-icons/si';
 import { IconType } from 'react-icons';
-import { FaMicrosoft } from 'react-icons/fa';
+import { FaMicrosoft, FaCode } from 'react-icons/fa';
 
 type TechIconProps = {
   tech: string;
@@ -8,7 +8,7 @@ type TechIconProps = {
 };
 
 type TechInfo = {
-  component: keyof typeof SiIcons | 'FaMicrosoft';
+  component: keyof typeof SiIcons | 'FaMicrosoft' | 'FaCode';
   color: string;
   isFa?: boolean;
   url: string;
@@ -100,6 +100,84 @@ const iconMap: IconMap = {
     color: 'text-purple-500',
     url: 'https://vitejs.dev/'
   },
+  'Bootstrap': {
+    component: 'SiBootstrap',
+    color: 'text-purple-700',
+    url: 'https://getbootstrap.com/'
+  },
+  'Tailwind CSS': {
+    component: 'SiTailwindcss',
+    color: 'text-cyan-500',
+    url: 'https://tailwindcss.com/'
+  },
+  'Axios': {
+    component: 'SiAxios',
+    color: 'text-blue-500',
+    url: 'https://axios-http.com/'
+  },
+  'Hibernate': {
+    component: 'SiHibernate',
+    color: 'text-yellow-700',
+    url: 'https://hibernate.org/'
+  },
+  'Git': {
+    component: 'SiGit',
+    color: 'text-orange-600',
+    url: 'https://git-scm.com/'
+  },
+  'Vercel': {
+    component: 'SiVercel',
+    color: 'text-black dark:text-white',
+    url: 'https://vercel.com/'
+  },
+  'Netlify': {
+    component: 'SiNetlify',
+    color: 'text-teal-500',
+    url: 'https://www.netlify.com/'
+  },
+  'Firebase Hosting': {
+    component: 'SiFirebase',
+    color: 'text-amber-500',
+    url: 'https://firebase.google.com/docs/hosting'
+  },
+  'Render': {
+    component: 'SiRender',
+    color: 'text-blue-600',
+    url: 'https://render.com/'
+  },
+  'Figma': {
+    component: 'SiFigma',
+    color: 'text-pink-600',
+    url: 'https://www.figma.com/'
+  },
+  'Canva': {
+    component: 'SiCanva',
+    color: 'text-cyan-600',
+    url: 'https://www.canva.com/'
+  },
+  'IntelliJ IDEA': {
+    component: 'SiIntellijidea',
+    color: 'text-pink-700',
+    url: 'https://www.jetbrains.com/idea/'
+  },
+  'VS Code': {
+    component: 'FaCode',
+    color: 'text-blue-600',
+    isFa: true,
+    url: 'https://code.visualstudio.com/'
+  },
+  'CursorAI': {
+    component: 'FaCode',
+    color: 'text-indigo-500',
+    isFa: true,
+    url: 'https://www.cursor.com/'
+  },
+  'Windsurf': {
+    component: 'FaCode',
+    color: 'text-emerald-600',
+    isFa: true,
+    url: 'https://codeium.com/windsurf'
+  }
 };
 
 export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
@@ -111,8 +189,14 @@ export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
 
   // Create the icon component
   let icon;
-  if (iconInfo.isFa && iconInfo.component === 'FaMicrosoft') {
-    icon = <FaMicrosoft className={`${iconInfo.color} ${className}`} />;
+  if (iconInfo.isFa) {
+    if (iconInfo.component === 'FaMicrosoft') {
+      icon = <FaMicrosoft className={`${iconInfo.color} ${className}`} />;
+    } else if (iconInfo.component === 'FaCode') {
+      icon = <FaCode className={`${iconInfo.color} ${className}`} />;
+    } else {
+      return <span className={className}>{tech}</span>;
+    }
   } else {
     const IconComponent = SiIcons[iconInfo.component as keyof typeof SiIcons] as IconType;
     if (!IconComponent) {

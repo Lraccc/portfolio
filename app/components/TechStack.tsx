@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon } from "@heroicons/react/24/outline"
+import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CommandLineIcon, CloudIcon, PencilSquareIcon } from "@heroicons/react/24/outline"
 import { TechIcon } from "@/lib/techIcons"
 
 const techStack = [
@@ -21,9 +21,29 @@ const techStack = [
     items: ["MySQL", "MongoDB"]
   },
   {
+    category: "Frameworks / Libraries",
+    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
+    items: ["Bootstrap", "Tailwind CSS", "Axios", "Hibernate"]
+  },
+  {
     category: "Cloud & DevOps",
     icon: <CpuChipIcon className="h-6 w-6" />,
-    items: ["GitHub", "Google Cloud Platform", "Docker", "Microsoft Azure"]
+    items: ["Docker", "Google Cloud Platform", "Microsoft Azure"]
+  },
+  {
+    category: "Version Control",
+    icon: <CommandLineIcon className="h-6 w-6" />,
+    items: ["Git", "GitHub"]
+  },
+  {
+    category: "Deployment & Hosting",
+    icon: <CloudIcon className="h-6 w-6" />,
+    items: ["Vercel", "Netlify", "Firebase Hosting", "Render"]
+  },
+  {
+    category: "Design & IDE Tools",
+    icon: <PencilSquareIcon className="h-6 w-6" />,
+    items: ["Figma", "Canva", "IntelliJ IDEA", "VS Code", "CursorAI", "Windsurf"]
   }
 ]
 
