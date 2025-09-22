@@ -46,49 +46,49 @@ export default function ContactForm() {
   // Replace these URLs with your actual social media/messaging links
   const socialLinks: SocialLinkProps[] = [
     {
-      href: "https://m.me/yourusername",  // Your Messenger profile link
+      href: "https://www.facebook.com/carljanssen.tampus.3",  // facebook messenger
       icon: <FaFacebookMessenger className="text-[#00B2FF]" size={24} />,
       label: "Messenger",
       color: "hover:text-[#00B2FF] hover:border-[#00B2FF]"
     },
     {
-      href: "https://instagram.com/yourusername",  // Your Instagram profile link
+      href: "https://instagram.com/yourusername",  //Instagram
       icon: <FaInstagram className="text-[#E1306C]" size={24} />,
       label: "Instagram",
       color: "hover:text-[#E1306C] hover:border-[#E1306C]"
     },
     {
-      href: "https://www.tiktok.com/@yourusername",  // Your TikTok profile link
+      href: "https://www.tiktok.com/@yourusername",  // tiktok
       icon: <FaTiktok className="text-[#000000]" size={24} />,
       label: "TikTok",
       color: "hover:text-black hover:border-black"
     },
     {
-      href: "viber://chat?number=+123456789",  // Your Viber number with country code
+      href: "viber://chat?number=+639666075989",  // viber
       icon: <FaViber className="text-[#7360F2]" size={24} />,
       label: "Viber",
       color: "hover:text-[#7360F2] hover:border-[#7360F2]"
     },
     {
-      href: "https://t.me/yourusername",  // Your Telegram username link
+      href: "https://t.me/Carltampus",  // telegram
       icon: <FaTelegram className="text-[#0088cc]" size={24} />,
       label: "Telegram",
       color: "hover:text-[#0088cc] hover:border-[#0088cc]"
     },
     {
-      href: "https://www.linkedin.com/in/yourusername",  // Your LinkedIn profile
+      href: "https://www.linkedin.com/in/carl-janssen-seismundo-tampus-614160366/",  // LinkedIn profile
       icon: <FaLinkedin className="text-[#0077B5]" size={24} />,
       label: "LinkedIn",
       color: "hover:text-[#0077B5] hover:border-[#0077B5]"
     },
     {
-      href: "https://github.com/yourusername",  // Your GitHub profile
+      href: "https://github.com/Lraccc",  // GitHub profile
       icon: <FaGithub className="text-[#333]" size={24} />,
       label: "GitHub",
       color: "hover:text-[#333] hover:border-[#333]"
     },
     {
-      href: "mailto:your.email@example.com",  // Your email address
+      href: "mailto:your.carljtampus.com",  // email address
       icon: <FaEnvelope className="text-[#D44638]" size={24} />,
       label: "Email",
       color: "hover:text-[#D44638] hover:border-[#D44638]"
