@@ -144,7 +144,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Hi! I’m Carl Janssen Tampus, a 4th-year IT student at Cebu Institute of Technology - University. I’m passionate about technology, constantly learning, and improving my skills in both frontend and backend development. Beyond coding, I enjoy gaming, cycling, and working on personal projects. I believe in being a well-rounded individual and love tackling challenges head-on, whether it's building software or fixing my motorcycle.
+            Hi! I’m Carl Janssen Tampus, a grad-waiting IT student from Cebu Institute of Technology – University who builds things using frontend and backend technologies. When I’m not coding, I’m usually gaming, cycling, or fixing whatever decided to stop working—from PCs and Android phones to washing machines, bicycles, motorcycles, and even air-cons. Basically, I’m a typical IT student who enjoys solving problems, whether they’re found in code, hardware, or real life 😄
           </motion.p>
           <motion.div
             className="mt-10 flex items-center gap-x-6"
