@@ -7,53 +7,38 @@ import Image from "next/image"
 const projects = [
   {
     id: 1,
-    title: "Web-based University Food Delivery",
-    description: "Full-stack React application with payment integration and admin dashboard",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
+    title: "Resort Booking Platform",
+    description: "Booking platform with a clean UI for browsing resorts, viewing details, and reserving stays.",
+    imageUrl: "/ProjImages/leisure.gif",
     category: "Web Development",
-    projName: "CampusEatsV2",
   },
   {
     id: 2,
-    title: "University Food Delivery App",
-    description: "Full-stack React application with payment integration and admin dashboard",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
+    title: "CampusEats Mobile App",
+    description: "Mobile food delivery app interface with ordering flow and real-time updates.",
+    imageUrl: "/ProjImages/campuseats.png",
     category: "Mobile App",
   },
   {
     id: 3,
-    title: "Resort Booking Platform",
-    description: "React Native mobile app with real-time collaboration features",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
+    title: "CampusEats Admin/Superadmin Analytics (Web)",
+    description: "Web analytics dashboard for admins/superadmins with reporting and management views.",
+    imageUrl: "/ProjImages/campuseatsWeb.gif",
     category: "Web Development",
   },
   {
     id: 4,
-    title: "Design System",
-    description: "Comprehensive UI component library with documentation and guidelines",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
-    category: "UI/UX Design",
+    title: "NoteApp with Blockchain",
+    description: "Notes app concept integrating blockchain for integrity and traceability.",
+    imageUrl: "/ProjImages/noteapp.gif",
+    category: "Blockchain",
   },
   {
     id: 5,
-    title: "Analytics Dashboard",
-    description: "Data visualization platform with real-time metrics and reporting",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
-    category: "Web Development",
-  },
-  {
-    id: 6,
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
-    imageUrl: "/ProjImages/portfolio.png",
+    imageUrl: "/ProjImages/portfolio.gif",
     category: "UI/UX",
-  },
-  {
-    id: 7,
-    title: "University Food Delivery App",
-    description: "RESTful API with authentication, rate limiting, and comprehensive documentation",
-    imageUrl: "/ProjImages/LeisureBeachResort.png",
-    category: "Backend",
   },
 ]
 
@@ -111,6 +96,7 @@ export default function PortfolioGrid() {
                   <Image
                     src={project.imageUrl || "/placeholder.svg"}
                     alt={project.title}
+                    unoptimized={(project.imageUrl || "").toLowerCase().endsWith(".gif")}
                     layout="fill"
                     objectFit="cover"
                     className="transition-transform duration-300 ease-in-out group-hover:scale-105"
