@@ -1,18 +1,30 @@
 "use client"
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
-function LaptopModel() {
+interface LaptopModelProps {
+  scrollRotation: number
+}
+
+function LaptopModel({ scrollRotation }: LaptopModelProps) {
   const { scene } = useGLTF('/3dImages/laptop/scene.gltf')
   const meshRef = useRef<THREE.Group>(null)
+  const baseRotation = 0 // Base orientation of the laptop
 
   useFrame((state) => {
     if (meshRef.current) {
-      // Gentle rotation animation
-      meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1
+      // Combine base orientation, auto-rotation animation, and scroll-based rotation
+      const autoRotation = Math.sin(state.clock.elapsedTime * 0.5) * 0.1
+      const targetRotation = baseRotation + scrollRotation + autoRotation
+      
+      meshRef.current.rotation.y = THREE.MathUtils.lerp(
+        meshRef.current.rotation.y,
+        targetRotation,
+        0.1
+      )
     }
   })
 
@@ -33,15 +45,39 @@ function LaptopModel() {
       object={scene} 
       scale={[0.68, 0.68, 0.68]}
       position={[0, -0.7, 0]}
+      rotation={[0, baseRotation, 0]}
     />
   )
 }
 
 export default function Laptop3D() {
+  const [scrollRotation, setScrollRotation] = useState(0)
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      const scrollDelta = currentScrollY - lastScrollY
+      
+      // Update rotation based on scroll direction and amount
+      // Divide by 500 to control rotation speed (higher = slower rotation)
+      setScrollRotation((prev) => prev + scrollDelta / 500)
+      
+      lastScrollY = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
   return (
     <div className="w-full h-[700px] rounded-2xl overflow-visible">
       <Canvas
-        camera={{ position: [0, 1.5, 5], fov: 45 }}
+        camera={{ position: [0, 3.0, 5], fov: 45 }}
         shadows
         gl={{ antialias: true, alpha: true }}
       >
@@ -57,14 +93,13 @@ export default function Laptop3D() {
         <pointLight position={[-10, -10, -5]} intensity={0.5} />
 
         {/* 3D Model */}
-        <LaptopModel />
+        <LaptopModel scrollRotation={scrollRotation} />
         
         {/* Controls */}
         <OrbitControls
           enableZoom={false}
           enablePan={false}
-          autoRotate
-          autoRotateSpeed={0.5}
+          autoRotate={false}
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 3}
         />
