@@ -76,13 +76,6 @@ const projects = [
   },
   {
     id: 4,
-    title: "NoteApp with Blockchain",
-    description: "Notes app concept integrating blockchain for integrity and traceability.",
-    imageUrl: "/ProjImages/noteapp.gif",
-    category: "Blockchain",
-  },
-  {
-    id: 5,
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
     imageUrl: "/ProjImages/portfolio.gif",

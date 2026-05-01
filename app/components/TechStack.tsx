@@ -8,22 +8,22 @@ const techStack = [
   {
     category: "Frontend",
     icon: <CodeBracketIcon className="h-6 w-6" />,
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React + Vite", "Next.js"]
+    items: ["React + Vite", "Next.js"]
   },
   {
     category: "Backend",
     icon: <ServerIcon className="h-6 w-6" />,
-    items: ["Node.js", "Spring Boot", "Express"]
+    items: ["Node.js", "Spring Boot"]
   },
   {
     category: "Database",
     icon: <CircleStackIcon className="h-6 w-6" />,
-    items: ["MySQL", "MongoDB"]
+    items: ["MySQL", "MongoDB", "Supabase"]
   },
   {
     category: "Frameworks / Libraries",
     icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
-    items: ["Bootstrap", "Tailwind CSS", "Axios", "Hibernate"]
+    items: ["Tailwind CSS", "shadcn/ui", "3js", "Axios", "Hibernate"]
   },
   {
     category: "Cloud & DevOps",
@@ -38,12 +38,12 @@ const techStack = [
   {
     category: "Deployment & Hosting",
     icon: <CloudIcon className="h-6 w-6" />,
-    items: ["Vercel", "Netlify", "Firebase Hosting", "Render"]
+    items: ["Vercel", "Render"]
   },
   {
     category: "Design & IDE Tools",
     icon: <PencilSquareIcon className="h-6 w-6" />,
-    items: ["Figma", "Canva", "IntelliJ IDEA", "VS Code", "CursorAI", "Windsurf"]
+    items: ["Figma", "Canva", "VS Code", "bolt.new"]
   }
 ]
 

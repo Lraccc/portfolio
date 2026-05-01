@@ -27,7 +27,7 @@ export default function DesignProcess() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              Research
+              Research & Ideation
             </motion.p>
             <motion.p
               className="text-sm text-muted-foreground max-w-md"
@@ -36,9 +36,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.05 }}
               viewport={{ once: true }}
             >
-              Conduct audience interviews, analyze usage data and competitor benchmarks, and
-              synthesize findings into actionable insights. Define success metrics and
-              constraints early so the scope is realistic and aligned with business goals.
+              I leverage AI tools like ChatGPT to generate prompts and clarify requirements for AI agents, conduct audience interviews, analyze usage data, and benchmark competitors. I use bolt.new to rapidly prototype and generate system flows, ensuring the process is both innovative and efficient. Success metrics and constraints are defined early for realistic, business-aligned scope.
             </motion.p>
           </div>
 
@@ -50,7 +48,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.1 }}
               viewport={{ once: true }}
             >
-              StoryTelling
+              Storytelling & System Design
             </motion.p>
             <motion.p
               className="text-sm text-muted-foreground max-w-md"
@@ -59,9 +57,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.15 }}
               viewport={{ once: true }}
             >
-              Shape a compelling narrative that frames the problem, reveals user motivations,
-              and connects features to meaningful outcomes. Align stakeholders around a clear
-              vision and value proposition that guides every product decision.
+              I shape compelling narratives that frame the problem, reveal user motivations, and connect features to outcomes. Using bolt.new, I generate entire system architectures and workflows. AI-driven insights help align stakeholders around a clear vision and value proposition that guides every product decision.
             </motion.p>
           </div>
 
@@ -73,7 +69,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.2 }}
               viewport={{ once: true }}
             >
-              Design
+              Design, Build & Iterate
             </motion.p>
             <motion.p
               className="text-sm text-muted-foreground max-w-md"
@@ -82,9 +78,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.25 }}
               viewport={{ once: true }}
             >
-              Explore solutions from low‑fidelity sketches to interactive prototypes, then
-              establish a cohesive visual language and accessibility standards. Iterate with
-              user feedback until the experience feels intuitive and delightful.
+              I explore solutions from sketches to interactive prototypes, establishing a cohesive visual language and accessibility standards. Throughout development, I use GitHub Copilot for bug fixing and code suggestions, and iterate with user and AI feedback until the experience is intuitive and delightful.
             </motion.p>
           </div>
         </div>
@@ -98,7 +92,7 @@ export default function DesignProcess() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              Research
+              Research & Ideation
             </motion.p>
             <motion.p
               className="mt-1 text-sm md:text-base text-muted-foreground max-w-sm"
@@ -107,9 +101,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.05 }}
               viewport={{ once: true }}
             >
-              Conduct audience interviews, analyze usage data and competitor benchmarks, and
-              synthesize findings into actionable insights. Define success metrics and
-              constraints early so the scope is realistic and aligned with business goals.
+              I leverage AI tools like ChatGPT to generate prompts and clarify requirements for AI agents, conduct audience interviews, analyze usage data, and benchmark competitors. I use bolt.new to rapidly prototype and generate system flows, ensuring the process is both innovative and efficient. Success metrics and constraints are defined early for realistic, business-aligned scope.
             </motion.p>
           </div>
 
@@ -121,7 +113,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.1 }}
               viewport={{ once: true }}
             >
-              StoryTelling
+              Storytelling & System Design
             </motion.p>
             <motion.p
               className="mt-1 text-sm md:text-base text-muted-foreground max-w-sm"
@@ -130,9 +122,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.15 }}
               viewport={{ once: true }}
             >
-              Shape a compelling narrative that frames the problem, reveals user motivations,
-              and connects features to meaningful outcomes. Align stakeholders around a clear
-              vision and value proposition that guides every product decision.
+              I shape compelling narratives that frame the problem, reveal user motivations, and connect features to outcomes. Using bolt.new, I generate entire system architectures and workflows. AI-driven insights help align stakeholders around a clear vision and value proposition that guides every product decision.
             </motion.p>
           </div>
 
@@ -144,7 +134,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.2 }}
               viewport={{ once: true }}
             >
-              Design
+              Design, Build & Iterate
             </motion.p>
             <motion.p
               className="mt-1 text-sm md:text-base text-muted-foreground max-w-sm"
@@ -153,9 +143,7 @@ export default function DesignProcess() {
               transition={{ delay: 0.25 }}
               viewport={{ once: true }}
             >
-              Explore solutions from low‑fidelity sketches to interactive prototypes, then
-              establish a cohesive visual language and accessibility standards. Iterate with
-              user feedback until the experience feels intuitive and delightful.
+              I explore solutions from sketches to interactive prototypes, establishing a cohesive visual language and accessibility standards. Throughout development, I use GitHub Copilot for bug fixing and code suggestions, and iterate with user and AI feedback until the experience is intuitive and delightful.
             </motion.p>
           </div>
         </div>

@@ -19,26 +19,6 @@ type IconMap = {
 };
 
 const iconMap: IconMap = {
-  'HTML': { 
-    component: 'SiHtml5', 
-    color: 'text-orange-500',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML'
-  },
-  'CSS': { 
-    component: 'SiCss3', 
-    color: 'text-blue-500',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/CSS'
-  },
-  'JavaScript': { 
-    component: 'SiJavascript', 
-    color: 'text-yellow-400',
-    url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
-  },
-  'TypeScript': { 
-    component: 'SiTypescript', 
-    color: 'text-blue-600',
-    url: 'https://www.typescriptlang.org/'
-  },
   'React + Vite': { 
     component: 'SiReact', 
     color: 'text-cyan-500',
@@ -59,11 +39,6 @@ const iconMap: IconMap = {
     color: 'text-green-500',
     url: 'https://spring.io/projects/spring-boot'
   },
-  'Express': { 
-    component: 'SiExpress', 
-    color: 'text-gray-800 dark:text-gray-200',
-    url: 'https://expressjs.com/'
-  },
   'MySQL': { 
     component: 'SiMysql', 
     color: 'text-blue-600',
@@ -73,6 +48,11 @@ const iconMap: IconMap = {
     component: 'SiMongodb', 
     color: 'text-green-600',
     url: 'https://www.mongodb.com/'
+  },
+  'Supabase': {
+    component: 'SiSupabase',
+    color: 'text-emerald-500',
+    url: 'https://supabase.com/'
   },
   'GitHub': { 
     component: 'SiGithub', 
@@ -100,15 +80,20 @@ const iconMap: IconMap = {
     color: 'text-purple-500',
     url: 'https://vitejs.dev/'
   },
-  'Bootstrap': {
-    component: 'SiBootstrap',
-    color: 'text-purple-700',
-    url: 'https://getbootstrap.com/'
-  },
   'Tailwind CSS': {
     component: 'SiTailwindcss',
     color: 'text-cyan-500',
     url: 'https://tailwindcss.com/'
+  },
+  'shadcn/ui': {
+    component: 'SiShadcnui',
+    color: 'text-slate-700 dark:text-slate-200',
+    url: 'https://ui.shadcn.com/'
+  },
+  '3js': {
+    component: 'SiThreedotjs',
+    color: 'text-gray-800 dark:text-gray-200',
+    url: 'https://threejs.org/'
   },
   'Axios': {
     component: 'SiAxios',
@@ -130,16 +115,6 @@ const iconMap: IconMap = {
     color: 'text-black dark:text-white',
     url: 'https://vercel.com/'
   },
-  'Netlify': {
-    component: 'SiNetlify',
-    color: 'text-teal-500',
-    url: 'https://www.netlify.com/'
-  },
-  'Firebase Hosting': {
-    component: 'SiFirebase',
-    color: 'text-amber-500',
-    url: 'https://firebase.google.com/docs/hosting'
-  },
   'Render': {
     component: 'SiRender',
     color: 'text-blue-600',
@@ -155,28 +130,16 @@ const iconMap: IconMap = {
     color: 'text-cyan-600',
     url: 'https://www.canva.com/'
   },
-  'IntelliJ IDEA': {
-    component: 'SiIntellijidea',
-    color: 'text-pink-700',
-    url: 'https://www.jetbrains.com/idea/'
-  },
   'VS Code': {
     component: 'FaCode',
     color: 'text-blue-600',
     isFa: true,
     url: 'https://code.visualstudio.com/'
   },
-  'CursorAI': {
-    component: 'FaCode',
-    color: 'text-indigo-500',
-    isFa: true,
-    url: 'https://www.cursor.com/'
-  },
-  'Windsurf': {
-    component: 'FaCode',
-    color: 'text-emerald-600',
-    isFa: true,
-    url: 'https://codeium.com/windsurf'
+  'bolt.new': {
+    component: 'SiStackblitz',
+    color: 'text-orange-500',
+    url: 'https://bolt.new/'
   }
 };
 
