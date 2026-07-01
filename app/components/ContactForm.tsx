@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import AuroraBackground from "./AuroraBackground"
 import { Button } from "@/components/ui/button"
 import { 
   FaFacebookMessenger, 
@@ -96,15 +97,20 @@ export default function ContactForm() {
   ]
 
   return (
-    <section id="contact" className="bg-background py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="relative isolate overflow-hidden py-20">
+      <AuroraBackground />
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl mb-4">Let's Connect</h2>
+          <span className="eyebrow mb-4">Contact</span>
+          <h2 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl mb-4">
+            <span className="text-gradient">Let's Connect</span>
+          </h2>
           <p className="text-lg text-muted-foreground mb-8">
             Have a project in mind? Reach out to me through any of these platforms and let's discuss how we can bring your ideas to life.
           </p>

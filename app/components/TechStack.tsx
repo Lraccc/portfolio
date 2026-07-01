@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CommandLineIcon, CloudIcon, PencilSquareIcon } from "@heroicons/react/24/outline"
+import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CommandLineIcon, CloudIcon, PencilSquareIcon, ShieldCheckIcon, BeakerIcon } from "@heroicons/react/24/outline"
 import { TechIcon } from "@/lib/techIcons"
 
 const techStack = [
@@ -11,9 +11,14 @@ const techStack = [
     items: ["React + Vite", "Next.js"]
   },
   {
+    category: "Frameworks / Libraries",
+    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
+    items: ["Tailwind CSS", "shadcn/ui", "3js", "Axios", "Hibernate", "State Management", "Component Design"]
+  },
+  {
     category: "Backend",
     icon: <ServerIcon className="h-6 w-6" />,
-    items: ["Node.js", "Spring Boot"]
+    items: ["Node.js", "NestJS", "Spring Boot"]
   },
   {
     category: "Database",
@@ -21,9 +26,14 @@ const techStack = [
     items: ["MySQL", "MongoDB", "Supabase"]
   },
   {
-    category: "Frameworks / Libraries",
-    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
-    items: ["Tailwind CSS", "shadcn/ui", "3js", "Axios", "Hibernate"]
+    category: "Authentication & Security",
+    icon: <ShieldCheckIcon className="h-6 w-6" />,
+    items: ["JWT", "OAuth", "Sessions / Cookies", "Role-Based Access (RBAC)"]
+  },
+  {
+    category: "Testing",
+    icon: <BeakerIcon className="h-6 w-6" />,
+    items: ["Unit Testing", "Integration Testing", "API Testing", "End-to-End Testing"]
   },
   {
     category: "Cloud & DevOps",
@@ -43,13 +53,13 @@ const techStack = [
   {
     category: "Design & IDE Tools",
     icon: <PencilSquareIcon className="h-6 w-6" />,
-    items: ["Figma", "Canva", "VS Code", "bolt.new"]
+    items: ["Figma", "Canva", "VS Code + Claude Code", "bolt.new"]
   }
 ]
 
 export default function TechStack() {
   return (
-    <section className="py-20 bg-background">
+    <section id="skills" className="scroll-mt-24 py-20">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -58,7 +68,10 @@ export default function TechStack() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">Tech Stack</h2>
+          <span className="eyebrow mb-4">Skills</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 mt-4">
+            <span className="text-gradient">Tech Stack</span>
+          </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Technologies and tools I use to bring ideas to life
           </p>
@@ -72,21 +85,22 @@ export default function TechStack() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-card rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow"
+              className="group glow-card glass-card rounded-2xl p-6"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 bg-primary/10 rounded-lg text-primary">
+              <div className="mb-5 flex items-center gap-3 border-b border-border/60 pb-4">
+                <div className="p-2.5 bg-gradient-to-br from-primary/20 to-blue-500/10 rounded-xl text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                   {category.icon}
                 </div>
-                <h3 className="text-xl font-semibold">{category.category}</h3>
+                <h3 className="text-base font-extrabold uppercase tracking-wide text-gradient">{category.category}</h3>
               </div>
-              <ul className="space-y-3">
-                {category.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <TechIcon tech={item} className="h-5 w-5 flex-shrink-0 mt-0.5" />
+              <ol className="space-y-3">
+                {category.items.map((item, i) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="w-5 shrink-0 text-sm font-bold text-primary tabular-nums">{i + 1}.</span>
+                    <TechIcon tech={item} className="h-5 w-5 flex-shrink-0" />
                   </li>
                 ))}
-              </ul>
+              </ol>
             </motion.div>
           ))}
         </div>

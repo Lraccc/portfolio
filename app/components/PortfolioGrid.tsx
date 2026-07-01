@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
+import { AcademicCapIcon } from "@heroicons/react/24/outline"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 const certificates = [
@@ -96,29 +97,33 @@ export default function PortfolioGrid() {
   const activeCertificateIsPdf = (activeCertificate?.fileName ?? "").toLowerCase().endsWith(".pdf")
 
   return (
-    <section id="work" className="py-20 bg-background">
+    <section id="work" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Featured Projects</h2>
+          <span className="eyebrow mb-4">Portfolio</span>
+          <h2 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">
+            <span className="text-gradient">Featured Projects</span>
+          </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             A selection of projects showcasing my technical skills and design expertise.
           </p>
         </motion.div>
 
-        <div className="flex justify-center space-x-4 mb-8">
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setFilter(category)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 filter === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                  ? "bg-primary text-primary-foreground shadow-[0_8px_20px_-8px_hsl(var(--primary)/0.7)] scale-105"
+                  : "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105"
               }`}
             >
               {category}
@@ -136,7 +141,7 @@ export default function PortfolioGrid() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
-                className="bg-background rounded-3xl shadow-lg overflow-hidden hover-lift transition-all duration-300 ease-in-out border-2 border-transparent hover:border-primary/10"
+                className="group glow-card glass-card rounded-3xl overflow-hidden"
               >
                 <div className="relative h-64 overflow-hidden">
                   <Image
@@ -145,25 +150,28 @@ export default function PortfolioGrid() {
                     unoptimized={(project.imageUrl || "").toLowerCase().endsWith(".gif")}
                     layout="fill"
                     objectFit="cover"
-                    className="transition-transform duration-300 ease-in-out group-hover:scale-105"
+                    className="transition-transform duration-500 ease-out group-hover:scale-110"
                   />
-                  <motion.div
-                    className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 transition-opacity duration-300"
-                    whileHover={{ opacity: 1 }}
-                  >
-                    <p className="text-white text-center px-4">{project.description}</p>
-                  </motion.div>
+                  {/* Persistent bottom gradient for legibility + category pill */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full bg-background/80 backdrop-blur px-3 py-1 text-xs font-semibold text-primary">
+                    {project.category}
+                  </span>
+                  {/* Description reveal on hover */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <p className="text-white text-center px-6 font-medium">{project.description}</p>
+                  </div>
                 </div>
                 <div className="p-6">
                   <div className="text-sm font-medium text-primary mb-1">{project.category}</div>
                   <h3 className="text-xl font-semibold text-foreground mb-2">{project.title}</h3>
                   <a
                     href="#contact"
-                    className="text-primary hover:underline inline-flex items-center"
+                    className="group/link text-primary hover:underline inline-flex items-center"
                   >
                     View Project
                     <svg
-                      className="w-4 h-4 ml-2"
+                      className="w-4 h-4 ml-2 transition-transform duration-300 group-hover/link:translate-x-1"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -186,19 +194,26 @@ export default function PortfolioGrid() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-2xl font-bold text-foreground sm:text-3xl">Certificates</h3>
+            <h3 className="text-2xl font-bold text-foreground sm:text-3xl">
+              <span className="text-gradient">Certificates</span>
+            </h3>
             <p className="mt-3 text-base text-muted-foreground">
               A quick look at certifications and course completions.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {certificates.map((cert) => (
-              <div
+            {certificates.map((cert, index) => (
+              <motion.div
                 key={cert.id}
-                className="bg-background rounded-3xl shadow-lg overflow-hidden border-2 border-transparent hover:border-primary/10 transition-all duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="glow-card glass-card rounded-3xl overflow-hidden"
               >
                 <div className="p-6 flex flex-col h-full">
+                  <AcademicCapIcon className="h-8 w-8 text-primary mb-4" />
                   <div className="text-sm font-medium text-primary mb-2">{cert.issuer}</div>
                   <div className="text-lg font-semibold text-foreground leading-snug">{cert.title}</div>
                   {cert.date ? (
@@ -227,7 +242,7 @@ export default function PortfolioGrid() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

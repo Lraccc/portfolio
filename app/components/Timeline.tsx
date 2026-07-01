@@ -80,7 +80,7 @@ export default function Timeline() {
   })
 
   return (
-    <section ref={containerRef} className="py-20 bg-background overflow-hidden">
+    <section ref={containerRef} className="py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12"
@@ -88,14 +88,19 @@ export default function Timeline() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">My Journey</h2>
+          <span className="eyebrow mb-4">Timeline</span>
+          <h2 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">
+            <span className="text-gradient">My Journey</span>
+          </h2>
           <p className="mt-4 text-lg text-muted-foreground">The evolution of my development career and key milestones</p>
         </motion.div>
 
         <div className="relative">
-          {/* Vertical line */}
+          {/* Static track */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-primary/10" />
+          {/* Animated progress line that fills as you scroll */}
           <motion.div
-            className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-primary/20"
+            className="absolute left-1/2 top-0 transform -translate-x-1/2 w-0.5 h-full origin-top bg-gradient-to-b from-primary via-blue-500 to-violet-500"
             style={{ scaleY: scaleX }}
           />
 
@@ -146,7 +151,7 @@ function TimelineEvent({
     >
       <div className="w-5/12" />
       <div className="z-20">
-        <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-full">
+        <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-full ring-4 ring-primary/20 shadow-[0_0_20px_hsl(var(--primary)/0.6)]">
           <div className="w-3 h-3 bg-background rounded-full" />
         </div>
       </div>
@@ -156,7 +161,7 @@ function TimelineEvent({
         whileTap={{ scale: 0.95 }}
         onClick={onToggle}
       >
-        <div className="p-4 bg-background rounded-lg shadow-md border border-primary/10">
+        <div className="glow-card glass-card p-5 rounded-2xl shadow-md">
           <span className="font-bold text-primary">{event.year}</span>
           <h3 className="text-lg font-semibold mb-1">{event.title}</h3>
           <p className="text-muted-foreground">{event.description}</p>

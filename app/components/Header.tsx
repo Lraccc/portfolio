@@ -15,12 +15,15 @@ export default function Header() {
 
   return (
     <motion.header
-      className="sticky top-0 z-50 bg-background/80 backdrop-blur-md"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4"
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
-      <nav className="mx-auto flex max-w-[95vw] items-center justify-between p-6 lg:px-8" aria-label="Global">
+      <nav
+        className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-border/60 bg-background/70 px-5 py-2.5 shadow-lg shadow-primary/5 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
+        aria-label="Global"
+      >
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5">
             <Image
@@ -32,7 +35,7 @@ export default function Header() {
             />
           </Link>
         </div>
-        <div className="flex gap-x-12">
+        <div className="flex gap-x-6 sm:gap-x-8 lg:gap-x-10">
           <Link
             href="#skills"
             className="text-sm font-semibold leading-6 text-foreground hover:text-primary transition-colors"

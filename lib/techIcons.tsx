@@ -34,10 +34,15 @@ const iconMap: IconMap = {
     color: 'text-green-600',
     url: 'https://nodejs.org/'
   },
-  'Spring Boot': { 
-    component: 'SiSpringboot', 
+  'Spring Boot': {
+    component: 'SiSpringboot',
     color: 'text-green-500',
     url: 'https://spring.io/projects/spring-boot'
+  },
+  'NestJS': {
+    component: 'SiNestjs',
+    color: 'text-red-600',
+    url: 'https://nestjs.com/'
   },
   'MySQL': { 
     component: 'SiMysql', 
@@ -136,6 +141,12 @@ const iconMap: IconMap = {
     isFa: true,
     url: 'https://code.visualstudio.com/'
   },
+  'VS Code + Claude Code': {
+    component: 'FaCode',
+    color: 'text-blue-600',
+    isFa: true,
+    url: 'https://code.visualstudio.com/'
+  },
   'bolt.new': {
     component: 'SiStackblitz',
     color: 'text-orange-500',
@@ -145,9 +156,13 @@ const iconMap: IconMap = {
 
 export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
   const iconInfo = iconMap[tech];
-  
+
+  // Concepts/tools without a brand icon (e.g. "State Management", "Unit Testing",
+  // "JWT") render as plain text so they aren't squeezed into the icon-sized box.
+  const textOnly = <span className="text-muted-foreground leading-tight">{tech}</span>;
+
   if (!iconInfo) {
-    return <span className={className}>{tech}</span>;
+    return textOnly;
   }
 
   // Create the icon component
@@ -158,13 +173,13 @@ export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
     } else if (iconInfo.component === 'FaCode') {
       icon = <FaCode className={`${iconInfo.color} ${className}`} />;
     } else {
-      return <span className={className}>{tech}</span>;
+      return textOnly;
     }
   } else {
     const IconComponent = SiIcons[iconInfo.component as keyof typeof SiIcons] as IconType;
     if (!IconComponent) {
       console.warn(`Icon component not found for: ${tech}`);
-      return <span className={className}>{tech}</span>;
+      return textOnly;
     }
     icon = <IconComponent className={`${iconInfo.color} ${className}`} />;
   }

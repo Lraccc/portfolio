@@ -79,6 +79,7 @@ export default function Laptop3D() {
       <Canvas
         camera={{ position: [0, 3.0, 5], fov: 45 }}
         shadows
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
       >
         {/* Lighting */}
@@ -87,8 +88,8 @@ export default function Laptop3D() {
           position={[10, 10, 5]}
           intensity={1}
           castShadow
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
         />
         <pointLight position={[-10, -10, -5]} intensity={0.5} />
 
