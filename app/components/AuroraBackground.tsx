@@ -5,36 +5,32 @@ type AuroraBackgroundProps = {
 }
 
 /**
- * Decorative, non-interactive background layer: a few large blurred gradient
- * "blobs" that drift slowly, optionally over a faded grid. Purely presentational
- * and hidden from assistive tech. Static positions => no hydration mismatch.
+ * Decorative, non-interactive grid overlay with a radial fade. Purely
+ * presentational and hidden from assistive tech. Static positions => no
+ * hydration mismatch.
+ *
+ * Used to render its own drifting blur-3xl "blob" divs too, but those sat in
+ * the same viewport as SiteBackground's blobs (Hero, Contact), doubling the
+ * blur-compositing cost right where users spend the most time. SiteBackground
+ * already provides the ambient color there, so this component now only
+ * draws the grid.
  */
 export default function AuroraBackground({ className = "", grid = false }: AuroraBackgroundProps) {
+  if (!grid) return null
+
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      {grid && (
-        <div
-          className="absolute inset-0 bg-grid opacity-[0.35]"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%)",
-          }}
-        />
-      )}
-
-      <div className="absolute -top-24 -left-24 h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-3xl animate-blob" />
       <div
-        className="absolute top-1/3 -right-24 h-[28rem] w-[28rem] rounded-full bg-blue-500/20 blur-3xl animate-blob"
-        style={{ animationDelay: "-7s" }}
-      />
-      <div
-        className="absolute -bottom-28 left-1/3 h-[26rem] w-[26rem] rounded-full bg-violet-500/15 blur-3xl animate-blob"
-        style={{ animationDelay: "-14s" }}
+        className="absolute inset-0 bg-grid opacity-[0.35]"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%)",
+        }}
       />
     </div>
   )

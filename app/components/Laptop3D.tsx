@@ -28,17 +28,6 @@ function LaptopModel({ scrollRotation }: LaptopModelProps) {
     }
   })
 
-  useEffect(() => {
-    if (scene) {
-      scene.traverse((child) => {
-        if (child instanceof THREE.Mesh) {
-          child.castShadow = true
-          child.receiveShadow = true
-        }
-      })
-    }
-  }, [scene])
-
   return (
     <primitive 
       ref={meshRef}
@@ -52,6 +41,8 @@ function LaptopModel({ scrollRotation }: LaptopModelProps) {
 
 export default function Laptop3D() {
   const [scrollRotation, setScrollRotation] = useState(0)
+  const [isVisible, setIsVisible] = useState(true)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let lastScrollY = window.scrollY
@@ -59,43 +50,54 @@ export default function Laptop3D() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
       const scrollDelta = currentScrollY - lastScrollY
-      
+
       // Update rotation based on scroll direction and amount
       // Divide by 500 to control rotation speed (higher = slower rotation)
       setScrollRotation((prev) => prev + scrollDelta / 500)
-      
+
       lastScrollY = currentScrollY
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    
+
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
+  // Stop the WebGL render loop once the model scrolls off screen instead of
+  // rendering it forever — the biggest single GPU cost on the page otherwise
+  // keeps ticking at 60fps no matter where the user has scrolled to.
+  useEffect(() => {
+    const node = containerRef.current
+    if (!node) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "200px" }
+    )
+    observer.observe(node)
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="w-full h-[700px] rounded-2xl overflow-visible">
+    <div ref={containerRef} className="w-full h-[700px] rounded-2xl overflow-visible">
       <Canvas
         camera={{ position: [0, 3.0, 5], fov: 45 }}
-        shadows
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
+        frameloop={isVisible ? "always" : "never"}
       >
-        {/* Lighting */}
-        <ambientLight intensity={0.4} />
-        <directionalLight
-          position={[10, 10, 5]}
-          intensity={1}
-          castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
-        />
+        {/* Lighting (no shadow maps — a decorative floating laptop doesn't
+            need a shadow pass, and it's the most GPU-expensive part of this scene) */}
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[10, 10, 5]} intensity={1} />
         <pointLight position={[-10, -10, -5]} intensity={0.5} />
 
         {/* 3D Model */}
         <LaptopModel scrollRotation={scrollRotation} />
-        
+
         {/* Controls */}
         <OrbitControls
           enableZoom={false}

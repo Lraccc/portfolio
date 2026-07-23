@@ -1,7 +1,6 @@
 "use client"
 
 import { motion } from "framer-motion"
-import AuroraBackground from "./AuroraBackground"
 import { Button } from "@/components/ui/button"
 import { 
   FaFacebookMessenger, 
@@ -98,7 +97,6 @@ export default function ContactForm() {
 
   return (
     <section id="contact" className="relative isolate overflow-hidden py-20">
-      <AuroraBackground />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

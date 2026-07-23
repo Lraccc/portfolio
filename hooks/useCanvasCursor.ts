@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-const useCanvasCursor = () => {
+const useCanvasCursor = (enabled = true) => {
     function n(e) {
         this.init(e || {});
     }
@@ -136,8 +136,8 @@ const useCanvasCursor = () => {
         E = {
             debug: true,
             friction: 0.5,
-            trails: 20,
-            size: 50,
+            trails: 12,
+            size: 30,
             dampening: 0.25,
             tension: 0.98,
         };
@@ -162,20 +162,26 @@ const useCanvasCursor = () => {
         document.addEventListener('touchstart', onMousemove);
         document.body.addEventListener('orientationchange', resizeCanvas);
         window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('focus', () => {
-            if (!ctx.running) {
-                ctx.running = true;
-                render();
-            }
-        });
-        window.addEventListener('blur', () => {
-            ctx.running = true;
-        });
         resizeCanvas();
     };
 
+    // Pause the RAF loop entirely while the tab is backgrounded so a
+    // switched-away tab doesn't keep redrawing 12 trails forever.
+    function handleVisibilityChange() {
+        if (document.hidden) {
+            ctx.running = false;
+        } else if (!ctx.running) {
+            ctx.running = true;
+            render();
+        }
+    }
+
     useEffect(() => {
+        if (!enabled) return;
+
         renderCanvas();
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         return () => {
             ctx.running = false;
@@ -183,17 +189,9 @@ const useCanvasCursor = () => {
             document.removeEventListener('touchstart', onMousemove);
             document.body.removeEventListener('orientationchange', resizeCanvas);
             window.removeEventListener('resize', resizeCanvas);
-            window.removeEventListener('focus', () => {
-                if (!ctx.running) {
-                    ctx.running = true;
-                    render();
-                }
-            });
-            window.removeEventListener('blur', () => {
-                ctx.running = true;
-            });
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
-    }, []);
+    }, [enabled]);
 };
 
 export default useCanvasCursor; 

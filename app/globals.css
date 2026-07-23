@@ -216,10 +216,31 @@
   animation: float-slow 6s ease-in-out infinite;
 }
 
+/* Drifting decorative shapes (Hero). Runs on the compositor thread instead
+   of Framer Motion's per-frame JS, so it stays cheap regardless of how many
+   shapes are on screen. Per-element duration/delay come from CSS vars set
+   inline. */
+@keyframes float-drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(var(--drift-x, 60px), calc(var(--drift-y, -60px) * -1)) rotate(90deg) scale(1.1); }
+  50% { transform: translate(calc(var(--drift-x, 60px) * -0.6), var(--drift-y, -60px)) rotate(180deg) scale(0.9); }
+  75% { transform: translate(calc(var(--drift-x, 60px) * 0.3), calc(var(--drift-y, -60px) * 0.6)) rotate(270deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
+.animate-float-drift {
+  animation-name: float-drift;
+  animation-duration: var(--drift-duration, 20s);
+  animation-delay: var(--drift-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-blob,
   .animate-float-slow,
+  .animate-float-drift,
   .text-gradient-animated {
     animation: none !important;
   }

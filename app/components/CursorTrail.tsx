@@ -1,9 +1,24 @@
 "use client"
 
+import { useEffect, useState } from 'react'
 import useCanvasCursor from '../../hooks/useCanvasCursor'
+import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion'
 
 const CursorTrail = () => {
-  useCanvasCursor()
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [hasFinePointer, setHasFinePointer] = useState(false)
+
+  useEffect(() => {
+    setHasFinePointer(window.matchMedia('(pointer: fine)').matches)
+  }, [])
+
+  const enabled = hasFinePointer && !prefersReducedMotion
+
+  // Skip the canvas + rAF loop entirely on touch devices (no mouse to trail)
+  // and when the user asked for reduced motion — cheapest possible fix.
+  useCanvasCursor(enabled)
+
+  if (!enabled) return null
 
   return (
     <canvas

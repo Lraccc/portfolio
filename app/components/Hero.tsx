@@ -4,9 +4,10 @@ import { AnimatePresence, motion } from "framer-motion"
 import dynamic from "next/dynamic"
 import CursorTrail from "./CursorTrail"
 import AuroraBackground from "./AuroraBackground"
+import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion"
 
 // Client-side only component to prevent hydration mismatch
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 
 // Defer the heavy Three.js laptop into its own client-only chunk so it doesn't
 // block or inflate the initial page load. A placeholder holds the layout space.
@@ -51,113 +52,103 @@ const RotatingRole = () => {
 const FloatingObjects = () => {
   // Use useState to ensure client-side rendering only
   const [isClient, setIsClient] = useState(false)
-  
+  const prefersReducedMotion = usePrefersReducedMotion()
+
   useEffect(() => {
     setIsClient(true)
   }, [])
 
   // Only render the content on the client side
   if (!isClient) return <div className="absolute inset-0"></div>;
-  
-  // Generate objects with random properties
-  const objects = Array.from({ length: 8 }, (_, i) => ({
+
+  // Reduced motion: skip the decorative shapes entirely rather than animate them.
+  if (prefersReducedMotion) return <div className="absolute inset-0"></div>;
+
+  // Generate objects with random properties. These animate via a pure-CSS
+  // keyframe (see .animate-float-drift in globals.css) instead of Framer
+  // Motion, so the browser compositor drives them instead of per-frame JS —
+  // the count no longer meaningfully affects main-thread cost.
+  const objects = Array.from({ length: 5 }, (_, i) => ({
     id: i,
     size: Math.random() * 60 + 20,
     x: Math.random() * 100,
     y: Math.random() * 100,
     duration: Math.random() * 20 + 10,
     delay: Math.random() * 5,
+    driftX: Math.random() * 80 + 40,
+    driftY: Math.random() * 80 + 40,
   }))
 
   // Generate triangles with random properties
-  const triangles = Array.from({ length: 4 }, (_, i) => ({
+  const triangles = Array.from({ length: 2 }, (_, i) => ({
     id: i,
     left: Math.random() * 100,
     top: Math.random() * 100,
     duration: Math.random() * 25 + 15,
     delay: Math.random() * 3,
+    driftX: Math.random() * 100 + 60,
+    driftY: Math.random() * 80 + 40,
   }))
 
   // Generate squares with random properties
-  const squares = Array.from({ length: 3 }, (_, i) => ({
+  const squares = Array.from({ length: 2 }, (_, i) => ({
     id: i,
     left: Math.random() * 100,
     top: Math.random() * 100,
     duration: Math.random() * 30 + 20,
     delay: Math.random() * 4,
+    driftX: Math.random() * 120 + 60,
+    driftY: Math.random() * 100 + 50,
   }))
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {objects.map((obj) => (
-        <motion.div
+        <div
           key={obj.id}
-          className="absolute rounded-full bg-gradient-to-br from-primary/10 to-blue-500/10"
+          className="absolute rounded-full bg-gradient-to-br from-primary/10 to-blue-500/10 animate-float-drift"
           style={{
             width: obj.size,
             height: obj.size,
             left: `${obj.x}%`,
             top: `${obj.y}%`,
-          }}
-          animate={{
-            x: [0, 100, -50, 0],
-            y: [0, -100, 50, 0],
-            rotate: [0, 180, 360],
-            scale: [1, 1.2, 0.8, 1],
-          }}
-          transition={{
-            duration: obj.duration,
-            delay: obj.delay,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+            "--drift-duration": `${obj.duration}s`,
+            "--drift-delay": `${-obj.delay}s`,
+            "--drift-x": `${obj.driftX}px`,
+            "--drift-y": `${obj.driftY}px`,
+          } as CSSProperties}
         />
       ))}
-      
+
       {/* Additional geometric shapes */}
       {triangles.map((triangle) => (
-        <motion.div
+        <div
           key={`triangle-${triangle.id}`}
-          className="absolute w-0 h-0 border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-primary/20"
+          className="absolute w-0 h-0 border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-primary/20 animate-float-drift"
           style={{
             left: `${triangle.left}%`,
             top: `${triangle.top}%`,
-          }}
-          animate={{
-            x: [0, -80, 120, 0],
-            y: [0, 80, -60, 0],
-            rotate: [0, 120, 240, 360],
-          }}
-          transition={{
-            duration: triangle.duration,
-            delay: triangle.delay,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+            "--drift-duration": `${triangle.duration}s`,
+            "--drift-delay": `${-triangle.delay}s`,
+            "--drift-x": `${triangle.driftX}px`,
+            "--drift-y": `${triangle.driftY}px`,
+          } as CSSProperties}
         />
       ))}
-      
+
       {/* Floating squares */}
       {squares.map((square) => (
-        <motion.div
+        <div
           key={`square-${square.id}`}
-          className="absolute w-8 h-8 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-lg"
+          className="absolute w-8 h-8 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-lg animate-float-drift"
           style={{
             left: `${square.left}%`,
             top: `${square.top}%`,
-          }}
-          animate={{
-            x: [0, 150, -100, 0],
-            y: [0, -120, 80, 0],
-            rotate: [0, 90, 180, 270, 360],
-            scale: [1, 0.5, 1.5, 1],
-          }}
-          transition={{
-            duration: square.duration,
-            delay: square.delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+            "--drift-duration": `${square.duration}s`,
+            "--drift-delay": `${-square.delay}s`,
+            "--drift-x": `${square.driftX}px`,
+            "--drift-y": `${square.driftY}px`,
+          } as CSSProperties}
         />
       ))}
     </div>

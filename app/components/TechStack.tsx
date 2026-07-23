@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CommandLineIcon, CloudIcon, PencilSquareIcon, ShieldCheckIcon, BeakerIcon } from "@heroicons/react/24/outline"
+import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CloudIcon, PencilSquareIcon, BeakerIcon } from "@heroicons/react/24/outline"
 import { TechIcon } from "@/lib/techIcons"
 
 const techStack = [
@@ -18,17 +18,12 @@ const techStack = [
   {
     category: "Backend",
     icon: <ServerIcon className="h-6 w-6" />,
-    items: ["Node.js", "NestJS", "Spring Boot"]
+    items: ["Node.js", "NestJS", "Spring Boot", "JWT", "OAuth", "Sessions / Cookies", "Role-Based Access (RBAC)"]
   },
   {
     category: "Database",
     icon: <CircleStackIcon className="h-6 w-6" />,
     items: ["MySQL", "MongoDB", "Supabase"]
-  },
-  {
-    category: "Authentication & Security",
-    icon: <ShieldCheckIcon className="h-6 w-6" />,
-    items: ["JWT", "OAuth", "Sessions / Cookies", "Role-Based Access (RBAC)"]
   },
   {
     category: "Testing",
@@ -41,14 +36,9 @@ const techStack = [
     items: ["Docker", "Google Cloud Platform", "Microsoft Azure"]
   },
   {
-    category: "Version Control",
-    icon: <CommandLineIcon className="h-6 w-6" />,
-    items: ["Git", "GitHub"]
-  },
-  {
     category: "Deployment & Hosting",
     icon: <CloudIcon className="h-6 w-6" />,
-    items: ["Vercel", "Render"]
+    items: ["Git", "GitHub", "Vercel", "Render"]
   },
   {
     category: "Design & IDE Tools",
