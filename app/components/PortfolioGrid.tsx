@@ -56,27 +56,13 @@ const certificateHref = (fileName: string) => `/Certificates/${encodeURIComponen
 const projects = [
   {
     id: 1,
-    title: "Resort Booking Platform",
-    description: "Booking platform with a clean UI for browsing resorts, viewing details, and reserving stays.",
-    imageUrl: "/ProjImages/leisure.gif",
-    category: "Web Development",
-  },
-  {
-    id: 2,
     title: "CampusEats Mobile App",
     description: "Mobile food delivery app interface with ordering flow and real-time updates.",
     imageUrl: "/ProjImages/campuseats.png",
     category: "Mobile App",
   },
   {
-    id: 3,
-    title: "CampusEats Admin/Superadmin Analytics (Web)",
-    description: "Web analytics dashboard for admins/superadmins with reporting and management views.",
-    imageUrl: "/ProjImages/campuseatsWeb.gif",
-    category: "Web Development",
-  },
-  {
-    id: 4,
+    id: 2,
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
     imageUrl: "/ProjImages/portfolio.gif",
