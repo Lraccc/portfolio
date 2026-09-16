@@ -9,45 +9,52 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 const certificates = [
   {
     id: 1,
-    title: "AWS Academy Graduate – Cloud Architecting",
-    issuer: "AWS Academy",
-    date: "2025-12-03",
-    fileName: "AWS_Academy_Graduate___Cloud_Architecting___Training_Badge_Badge20251203-31-osp6u.pdf",
-  },
-  {
-    id: 2,
-    title: "AWS Academy Graduate – Cloud Foundations",
-    issuer: "AWS Academy",
-    date: "2025-11-27",
-    fileName: "AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20251127-32-6lpt3v.pdf",
-  },
-  {
-    id: 3,
     title: "AI + You: Gemini for Developers",
     issuer: "Google",
     date: "2025-04-05",
     fileName: "Carl Janssen  S. Tampus - AI + You_ Gemini for Developers Certificate.pdf",
   },
   {
-    id: 4,
+    id: 2,
     title: "Career Syntax: The Code for Resume and Interview Success",
     issuer: "Cebu Institute of Technology - University",
     date: "2025-11-15",
     fileName: "CARL JANSSEN TAMPUS-7475.pdf",
   },
   {
-    id: 5,
+    id: 3,
     title: "Certificate of Participation (PromptQuest Hackathon)",
     issuer: "Proweaver, Inc.",
     date: "2025-09-19",
     fileName: "Carl Tampus.png",
   },
   {
-    id: 6,
+    id: 4,
     title: "STEP UP Program — Certificate of Completion",
     issuer: "DICT Region VII",
     date: "2025-12-13",
     fileName: "StartupProgram.png",
+  },
+  {
+    id: 5,
+    title: "Certificate of Participation (CodeKada: The Online Hackathon)",
+    issuer: "DevKada",
+    date: "2026-05-09",
+    fileName: "Carl Janssen S. Tampus - Codekada.png",
+  },
+  {
+    id: 6,
+    title: "AWS Academy Graduate – Cloud Architecting",
+    issuer: "AWS Academy",
+    date: "2025-12-03",
+    fileName: "AWS_Academy_Graduate___Cloud_Architecting___Training_Badge_Badge20251203-31-osp6u.pdf",
+  },
+  {
+    id: 7,
+    title: "AWS Academy Graduate – Cloud Foundations",
+    issuer: "AWS Academy",
+    date: "2025-11-27",
+    fileName: "AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20251127-32-6lpt3v.pdf",
   },
 ]
 
@@ -56,16 +63,40 @@ const certificateHref = (fileName: string) => `/Certificates/${encodeURIComponen
 const projects = [
   {
     id: 1,
+    title: "Portfolio Website",
+    description: "Responsive portfolio site with smooth animations and modern design",
+    imageUrl: "/ProjImages/portfolio.gif",
+    category: "Web Development",
+  },
+  {
+    id: 2,
+    title: "Surplus Vision — Multi-Team Analytics Dashboard",
+    description:
+      "Live analytics dashboard giving internal ops teams real-time visibility into KPIs, trends, and pipeline status with per-team layouts, secure auth, and full mobile responsiveness.",
+    imageUrl: "/ProjImages/surplus-vision.gif",
+    category: "Web Development",
+  },
+  {
+    id: 3,
+    title: "Kul Joniel — Business Document & Quotation System",
+    description:
+      "Full document management platform for an air conditioning company to generate quotations, statements of account, completion reports, and letters, with OneDrive filing and print-ready PDFs/Excel exports.",
+    imageUrl: "/ProjImages/bliss.gif",
+    category: "Web Development",
+  },
+  {
+    id: 4,
     title: "CampusEats Mobile App",
     description: "Mobile food delivery app interface with ordering flow and real-time updates.",
     imageUrl: "/ProjImages/campuseats.png",
     category: "Mobile App",
   },
   {
-    id: 2,
-    title: "Portfolio Website",
-    description: "Responsive portfolio site with smooth animations and modern design",
-    imageUrl: "/ProjImages/portfolio.gif",
+    id: 5,
+    title: "Lola's 80th Birthday — Digital Invitation & RSVP Platform",
+    description:
+      "Full-stack digital invitation site for a 200+ guest milestone birthday, with animated web invite, RSVP and attendance tracking, and synced guest photo/video uploads with a live event slideshow.",
+    imageUrl: "/ProjImages/lola.gif",
     category: "Web Development",
   },
 ]

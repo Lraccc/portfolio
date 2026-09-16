@@ -2,11 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { 
-  FaFacebookMessenger, 
-  FaInstagram, 
-  FaTiktok, 
-  FaTelegram, 
+import {
   FaViber,
   FaLinkedin,
   FaGithub,
@@ -46,34 +42,10 @@ export default function ContactForm() {
   // Replace these URLs with your actual social media/messaging links
   const socialLinks: SocialLinkProps[] = [
     {
-      href: "https://www.facebook.com/carljanssen.tampus.3",  // facebook messenger
-      icon: <FaFacebookMessenger className="text-[#00B2FF]" size={24} />,
-      label: "Messenger",
-      color: "hover:text-[#00B2FF] hover:border-[#00B2FF]"
-    },
-    {
-      href: "https://instagram.com/yourusername",  //Instagram
-      icon: <FaInstagram className="text-[#E1306C]" size={24} />,
-      label: "Instagram",
-      color: "hover:text-[#E1306C] hover:border-[#E1306C]"
-    },
-    {
-      href: "https://www.tiktok.com/@yourusername",  // tiktok
-      icon: <FaTiktok className="text-[#000000]" size={24} />,
-      label: "TikTok",
-      color: "hover:text-black hover:border-black"
-    },
-    {
       href: "viber://chat?number=+639666075989",  // viber
       icon: <FaViber className="text-[#7360F2]" size={24} />,
       label: "Viber",
       color: "hover:text-[#7360F2] hover:border-[#7360F2]"
-    },
-    {
-      href: "https://t.me/Carltampus",  // telegram
-      icon: <FaTelegram className="text-[#0088cc]" size={24} />,
-      label: "Telegram",
-      color: "hover:text-[#0088cc] hover:border-[#0088cc]"
     },
     {
       href: "https://www.linkedin.com/in/carl-janssen-seismundo-tampus-614160366/",  // LinkedIn profile
@@ -113,7 +85,7 @@ export default function ContactForm() {
             Have a project in mind? Reach out to me through any of these platforms and let's discuss how we can bring your ideas to life.
           </p>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {socialLinks.map((link, index) => (
               <motion.div
                 key={index}
