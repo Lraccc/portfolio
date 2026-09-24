@@ -62,6 +62,14 @@ const certificateHref = (fileName: string) => `/Certificates/${encodeURIComponen
 
 const projects = [
   {
+    id: 6,
+    title: "Koda — Internship & Issue Management Platform",
+    description:
+      "Platform for organizations to manage interns, assign them to batches, track attendance, and log issues in one place, with role-based access and GitHub integration that keeps issues and dashboards updated in real time.",
+    imageUrl: "/ProjImages/koda.gif",
+    category: "Web Development",
+  },
+  {
     id: 1,
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
