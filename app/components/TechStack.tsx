@@ -43,7 +43,7 @@ const techStack = [
   {
     category: "Design & IDE Tools",
     icon: <PencilSquareIcon className="h-6 w-6" />,
-    items: ["Figma", "Canva", "VS Code + Claude Code", "bolt.new"]
+    items: ["Figma", "Canva", "VS Code + Claude Code"]
   }
 ]
 

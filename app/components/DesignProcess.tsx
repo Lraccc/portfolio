@@ -6,24 +6,24 @@ import { LightBulbIcon, Squares2X2Icon, RocketLaunchIcon } from "@heroicons/reac
 const steps = [
   {
     number: "01",
-    title: "Research & Ideation",
+    title: "Research & Planning",
     icon: LightBulbIcon,
     description:
-      "I leverage AI tools like ChatGPT to generate prompts and clarify requirements for AI agents, conduct audience interviews, analyze usage data, and benchmark competitors. I use bolt.new to rapidly prototype and generate system flows, ensuring the process is both innovative and efficient. Success metrics and constraints are defined early for realistic, business-aligned scope.",
+      "Every project starts with a CLAUDE.md that gives Claude Code the project's context, conventions, and goals — then moves into Plan Mode. Alongside audience interviews, usage data, and competitor benchmarks, I use it to research the problem and explore the codebase without changing a single file, clarifying requirements and surfacing edge cases early. Success metrics and constraints are defined up front for a realistic, business-aligned scope.",
   },
   {
     number: "02",
     title: "Storytelling & System Design",
     icon: Squares2X2Icon,
     description:
-      "I shape compelling narratives that frame the problem, reveal user motivations, and connect features to outcomes. Using bolt.new, I generate entire system architectures and workflows. AI-driven insights help align stakeholders around a clear vision and value proposition that guides every product decision.",
+      "Still in Plan Mode, I shape the narrative that frames the problem, reveals user motivations, and connects features to outcomes. Claude Code helps me map out the system architecture, data flows, and component breakdown as a step-by-step plan, which I review and refine into a clear blueprint that aligns stakeholders and guides every product decision.",
   },
   {
     number: "03",
     title: "Design, Build & Iterate",
     icon: RocketLaunchIcon,
     description:
-      "I explore solutions from sketches to interactive prototypes, establishing a cohesive visual language and accessibility standards. Throughout development, I use GitHub Copilot for bug fixing and code suggestions, and iterate with user and AI feedback until the experience is intuitive and delightful.",
+      "Once the plan is approved, I switch Claude Code into build mode to implement it step by step — from interactive prototypes to production code. Custom skills (SKILL.md) capture my repeatable workflows, like component patterns, accessibility checks, and testing, so the visual language stays cohesive across every feature. I review every change, run tests, and iterate with user and AI feedback until the experience is intuitive and delightful.",
   },
 ]
 
@@ -52,7 +52,7 @@ export default function DesignProcess() {
             <span className="text-gradient">Design Process</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            From the first spark of an idea to a shipped, polished experience — three steps I move through on every build.
+            From the first spark of an idea to a shipped, polished experience — plan first, then build, with Claude Code at every step.
           </p>
         </motion.div>
 

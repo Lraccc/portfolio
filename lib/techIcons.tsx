@@ -1,6 +1,32 @@
-import * as SiIcons from 'react-icons/si';
+// Import icons by name (not `import * as`) so only the icons used here end up
+// in the production bundle — react-icons/si alone is ~5 MB. Font Awesome comes
+// from fa6 (shared with ContactForm) so dev builds don't load a second icon set.
+import {
+  SiReact,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiSpringboot,
+  SiNestjs,
+  SiMysql,
+  SiMongodb,
+  SiSupabase,
+  SiGithub,
+  SiGooglecloud,
+  SiDocker,
+  SiVite,
+  SiTailwindcss,
+  SiShadcnui,
+  SiThreedotjs,
+  SiAxios,
+  SiHibernate,
+  SiGit,
+  SiVercel,
+  SiRender,
+  SiFigma,
+  SiCanva,
+} from 'react-icons/si';
 import { IconType } from 'react-icons';
-import { FaMicrosoft, FaCode } from 'react-icons/fa';
+import { FaMicrosoft, FaCode } from 'react-icons/fa6';
 
 type TechIconProps = {
   tech: string;
@@ -8,9 +34,8 @@ type TechIconProps = {
 };
 
 type TechInfo = {
-  component: keyof typeof SiIcons | 'FaMicrosoft' | 'FaCode';
+  icon: IconType;
   color: string;
-  isFa?: boolean;
   url: string;
 };
 
@@ -19,138 +44,130 @@ type IconMap = {
 };
 
 const iconMap: IconMap = {
-  'React + Vite': { 
-    component: 'SiReact', 
+  'React + Vite': {
+    icon: SiReact,
     color: 'text-cyan-500',
     url: 'https://vitejs.dev/'
   },
-  'Next.js': { 
-    component: 'SiNextdotjs', 
+  'Next.js': {
+    icon: SiNextdotjs,
     color: 'text-black dark:text-white',
     url: 'https://nextjs.org/'
   },
-  'Node.js': { 
-    component: 'SiNodedotjs', 
+  'Node.js': {
+    icon: SiNodedotjs,
     color: 'text-green-600',
     url: 'https://nodejs.org/'
   },
   'Spring Boot': {
-    component: 'SiSpringboot',
+    icon: SiSpringboot,
     color: 'text-green-500',
     url: 'https://spring.io/projects/spring-boot'
   },
   'NestJS': {
-    component: 'SiNestjs',
+    icon: SiNestjs,
     color: 'text-red-600',
     url: 'https://nestjs.com/'
   },
-  'MySQL': { 
-    component: 'SiMysql', 
+  'MySQL': {
+    icon: SiMysql,
     color: 'text-blue-600',
     url: 'https://www.mysql.com/'
   },
-  'MongoDB': { 
-    component: 'SiMongodb', 
+  'MongoDB': {
+    icon: SiMongodb,
     color: 'text-green-600',
     url: 'https://www.mongodb.com/'
   },
   'Supabase': {
-    component: 'SiSupabase',
+    icon: SiSupabase,
     color: 'text-emerald-500',
     url: 'https://supabase.com/'
   },
-  'GitHub': { 
-    component: 'SiGithub', 
+  'GitHub': {
+    icon: SiGithub,
     color: 'text-gray-800 dark:text-gray-200',
     url: 'https://github.com/'
   },
-  'Microsoft Azure': { 
-    component: 'FaMicrosoft', 
-    color: 'text-blue-500', 
-    isFa: true,
+  'Microsoft Azure': {
+    icon: FaMicrosoft,
+    color: 'text-blue-500',
     url: 'https://azure.microsoft.com/'
   },
-  'Google Cloud Platform': { 
-    component: 'SiGooglecloud', 
+  'Google Cloud Platform': {
+    icon: SiGooglecloud,
     color: 'text-blue-400',
     url: 'https://cloud.google.com/'
   },
-  'Docker': { 
-    component: 'SiDocker', 
+  'Docker': {
+    icon: SiDocker,
     color: 'text-blue-400',
     url: 'https://www.docker.com/'
   },
-  'Vite': { 
-    component: 'SiVite', 
+  'Vite': {
+    icon: SiVite,
     color: 'text-purple-500',
     url: 'https://vitejs.dev/'
   },
   'Tailwind CSS': {
-    component: 'SiTailwindcss',
+    icon: SiTailwindcss,
     color: 'text-cyan-500',
     url: 'https://tailwindcss.com/'
   },
   'shadcn/ui': {
-    component: 'SiShadcnui',
+    icon: SiShadcnui,
     color: 'text-slate-700 dark:text-slate-200',
     url: 'https://ui.shadcn.com/'
   },
   '3js': {
-    component: 'SiThreedotjs',
+    icon: SiThreedotjs,
     color: 'text-gray-800 dark:text-gray-200',
     url: 'https://threejs.org/'
   },
   'Axios': {
-    component: 'SiAxios',
+    icon: SiAxios,
     color: 'text-blue-500',
     url: 'https://axios-http.com/'
   },
   'Hibernate': {
-    component: 'SiHibernate',
+    icon: SiHibernate,
     color: 'text-yellow-700',
     url: 'https://hibernate.org/'
   },
   'Git': {
-    component: 'SiGit',
+    icon: SiGit,
     color: 'text-orange-600',
     url: 'https://git-scm.com/'
   },
   'Vercel': {
-    component: 'SiVercel',
+    icon: SiVercel,
     color: 'text-black dark:text-white',
     url: 'https://vercel.com/'
   },
   'Render': {
-    component: 'SiRender',
+    icon: SiRender,
     color: 'text-blue-600',
     url: 'https://render.com/'
   },
   'Figma': {
-    component: 'SiFigma',
+    icon: SiFigma,
     color: 'text-pink-600',
     url: 'https://www.figma.com/'
   },
   'Canva': {
-    component: 'SiCanva',
+    icon: SiCanva,
     color: 'text-cyan-600',
     url: 'https://www.canva.com/'
   },
   'VS Code': {
-    component: 'FaCode',
+    icon: FaCode,
     color: 'text-blue-600',
-    isFa: true,
     url: 'https://code.visualstudio.com/'
   },
   'VS Code + Claude Code': {
-    component: 'FaCode',
+    icon: FaCode,
     color: 'text-blue-600',
-    isFa: true,
     url: 'https://code.visualstudio.com/'
-  },
-  'bolt.new': {
-    component: 'SiStackblitz',
-    color: 'text-orange-500',
-    url: 'https://bolt.new/'
   }
 };
 
@@ -159,41 +176,22 @@ export const TechIcon = ({ tech, className = '' }: TechIconProps) => {
 
   // Concepts/tools without a brand icon (e.g. "State Management", "Unit Testing",
   // "JWT") render as plain text so they aren't squeezed into the icon-sized box.
-  const textOnly = <span className="text-muted-foreground leading-tight">{tech}</span>;
-
   if (!iconInfo) {
-    return textOnly;
+    return <span className="text-muted-foreground leading-tight">{tech}</span>;
   }
 
-  // Create the icon component
-  let icon;
-  if (iconInfo.isFa) {
-    if (iconInfo.component === 'FaMicrosoft') {
-      icon = <FaMicrosoft className={`${iconInfo.color} ${className}`} />;
-    } else if (iconInfo.component === 'FaCode') {
-      icon = <FaCode className={`${iconInfo.color} ${className}`} />;
-    } else {
-      return textOnly;
-    }
-  } else {
-    const IconComponent = SiIcons[iconInfo.component as keyof typeof SiIcons] as IconType;
-    if (!IconComponent) {
-      console.warn(`Icon component not found for: ${tech}`);
-      return textOnly;
-    }
-    icon = <IconComponent className={`${iconInfo.color} ${className}`} />;
-  }
+  const Icon = iconInfo.icon;
 
   // Wrap with link if URL is available
   return (
-    <a 
-      href={iconInfo.url} 
-      target="_blank" 
+    <a
+      href={iconInfo.url}
+      target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center hover:opacity-80 transition-opacity"
       aria-label={`Visit ${tech} website`}
     >
-      {icon}
+      <Icon className={`${iconInfo.color} ${className}`} />
       <span className="ml-2 text-muted-foreground leading-tight">{tech}</span>
     </a>
   );
