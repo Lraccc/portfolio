@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { AcademicCapIcon } from "@heroicons/react/24/outline"
+import { AcademicCapIcon, PlayIcon } from "@heroicons/react/24/outline"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 const certificates = [
@@ -95,6 +95,7 @@ const projects = [
     description:
       "Platform for organizations to manage interns, assign them to batches, track attendance, and log issues in one place, with role-based access and GitHub integration that keeps issues and dashboards updated in real time.",
     imageUrl: "/ProjImages/koda.gif",
+    videoUrl: "/ProjVideos/koda.mp4",
     category: "Web Development",
   },
   {
@@ -110,6 +111,7 @@ const projects = [
     description:
       "Live analytics dashboard giving internal ops teams real-time visibility into KPIs, trends, and pipeline status with per-team layouts, secure auth, and full mobile responsiveness.",
     imageUrl: "/ProjImages/surplus-vision.gif",
+    videoUrl: "/ProjVideos/surplus-vision.mp4",
     category: "Web Development",
   },
   {
@@ -118,6 +120,7 @@ const projects = [
     description:
       "Full document management platform for an air conditioning company to generate quotations, statements of account, completion reports, and letters, with OneDrive filing and print-ready PDFs/Excel exports.",
     imageUrl: "/ProjImages/bliss.gif",
+    videoUrl: "/ProjVideos/kul-joniel.mp4",
     category: "Web Development",
   },
   {
@@ -125,6 +128,7 @@ const projects = [
     title: "CampusEats Mobile App",
     description: "Mobile food delivery app interface with ordering flow and real-time updates.",
     imageUrl: "/ProjImages/campuseats.png",
+    videoUrl: "/ProjVideos/campus-eats.mp4",
     category: "Mobile App",
   },
   {
@@ -133,6 +137,7 @@ const projects = [
     description:
       "Full-stack digital invitation site for a 200+ guest milestone birthday, with animated web invite, RSVP and attendance tracking, and synced guest photo/video uploads with a live event slideshow.",
     imageUrl: "/ProjImages/lola.gif",
+    videoUrl: "/ProjVideos/lolas-80th.mp4",
     category: "Web Development",
   },
 ]
@@ -143,6 +148,7 @@ export default function PortfolioGrid() {
   const [filter, setFilter] = useState("All")
   const [isCertificateOpen, setIsCertificateOpen] = useState(false)
   const [activeCertificateId, setActiveCertificateId] = useState<number | null>(null)
+  const [activeVideoProject, setActiveVideoProject] = useState<(typeof projects)[number] | null>(null)
 
   const filteredProjects = filter === "All" ? projects : projects.filter((project) => project.category === filter)
   const activeCertificate = certificates.find((cert) => cert.id === activeCertificateId) ?? null
@@ -218,6 +224,17 @@ export default function PortfolioGrid() {
                 <div className="p-6">
                   <div className="text-sm font-medium text-primary mb-1">{project.category}</div>
                   <h3 className="text-xl font-semibold text-foreground mb-2">{project.title}</h3>
+                  <div className="flex flex-wrap items-center gap-4">
+                  {project.videoUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideoProject(project)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90"
+                    >
+                      <PlayIcon className="h-4 w-4" aria-hidden="true" />
+                      Watch Video
+                    </button>
+                  ) : null}
                   <a
                     href="#contact"
                     className="group/link text-primary hover:underline inline-flex items-center"
@@ -233,6 +250,7 @@ export default function PortfolioGrid() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </a>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -332,6 +350,24 @@ export default function PortfolioGrid() {
                   </div>
                 )}
               </div>
+            ) : null}
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={activeVideoProject !== null} onOpenChange={(open) => !open && setActiveVideoProject(null)}>
+          <DialogContent className="max-w-5xl w-[95vw]">
+            <DialogHeader>
+              <DialogTitle>{activeVideoProject?.title ?? "Project video"}</DialogTitle>
+            </DialogHeader>
+            {activeVideoProject?.videoUrl ? (
+              <video
+                key={activeVideoProject.videoUrl}
+                src={activeVideoProject.videoUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full max-h-[75vh] rounded-md border bg-black"
+              />
             ) : null}
           </DialogContent>
         </Dialog>
