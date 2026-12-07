@@ -5,15 +5,14 @@ export default function Footer() {
     <footer className="bg-background border-t border-border">
       <div className="mx-auto max-w-[95vw] overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
         <nav className="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12" aria-label="Footer">
-          {["Work", "Skills", "Contact", "GitHub", "LinkedIn", "Resume"].map((item) => (
+          {["Work", "Skills", "Contact", "GitHub", "LinkedIn"].map((item) => (
             <div key={item} className="pb-6">
               <Link
-                href={item === "GitHub" ? "https://github.com" : 
-                      item === "LinkedIn" ? "https://linkedin.com" : 
-                      item === "Resume" ? "/resume.pdf" : 
+                href={item === "GitHub" ? "https://github.com" :
+                      item === "LinkedIn" ? "https://linkedin.com" :
                       `#${item.toLowerCase()}`}
-                target={["GitHub", "LinkedIn", "Resume"].includes(item) ? "_blank" : "_self"}
-                rel={["GitHub", "LinkedIn", "Resume"].includes(item) ? "noopener noreferrer" : ""}
+                target={["GitHub", "LinkedIn"].includes(item) ? "_blank" : "_self"}
+                rel={["GitHub", "LinkedIn"].includes(item) ? "noopener noreferrer" : ""}
                 className="text-sm leading-6 text-muted-foreground hover:text-foreground"
               >
                 {item}

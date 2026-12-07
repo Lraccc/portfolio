@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useTheme } from "next-themes"
 import { motion } from "framer-motion"
-import { MoonIcon, SunIcon, ArrowDownTrayIcon } from "@heroicons/react/24/outline"
+import { MoonIcon, SunIcon } from "@heroicons/react/24/outline"
 
 export default function Header() {
   const [mounted, setMounted] = useState(false)
@@ -56,14 +56,6 @@ export default function Header() {
           </Link>
         </div>
         <div className="flex flex-1 justify-end items-center gap-4">
-          <a
-            href="/Carl_Janssen_Tampus_Resume.pdf"
-            download
-            className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-          >
-            <ArrowDownTrayIcon className="h-4 w-4" />
-            <span>Resume</span>
-          </a>
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
