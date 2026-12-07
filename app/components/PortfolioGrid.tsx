@@ -8,6 +8,34 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 
 const certificates = [
   {
+    id: 8,
+    title: "AI Prompting for Automation Level III",
+    issuer: "Advanced Institute of Technology × StackTrek",
+    date: "2026-05-15",
+    fileName: "AI Prompting for Automation Level III - Program Completion.pdf",
+  },
+  {
+    id: 9,
+    title: "Ensure Compliance with Data Privacy and Ethics",
+    issuer: "Advanced Institute of Technology × StackTrek",
+    date: "2026-05-13",
+    fileName: "Ensure Compliance with Data Privacy and Ethics.pdf",
+  },
+  {
+    id: 10,
+    title: "Implement Basic Automation Techniques Using Artificial Intelligence (AI) Tools",
+    issuer: "Advanced Institute of Technology × StackTrek",
+    date: "2026-05-15",
+    fileName: "Implement Basic Automation Techniques Using AI Tools.pdf",
+  },
+  {
+    id: 11,
+    title: "Utilize Generative AI",
+    issuer: "Advanced Institute of Technology × StackTrek",
+    date: "2026-05-13",
+    fileName: "Utilize Generative AI.pdf",
+  },
+  {
     id: 1,
     title: "AI + You: Gemini for Developers",
     issuer: "Google",
@@ -55,34 +83,6 @@ const certificates = [
     issuer: "AWS Academy",
     date: "2025-11-27",
     fileName: "AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20251127-32-6lpt3v.pdf",
-  },
-  {
-    id: 8,
-    title: "AI Prompting for Automation Level III",
-    issuer: "Advanced Institute of Technology × StackTrek",
-    date: "2026-05-15",
-    fileName: "AI Prompting for Automation Level III - Program Completion.pdf",
-  },
-  {
-    id: 9,
-    title: "Ensure Compliance with Data Privacy and Ethics",
-    issuer: "Advanced Institute of Technology × StackTrek",
-    date: "2026-05-13",
-    fileName: "Ensure Compliance with Data Privacy and Ethics.pdf",
-  },
-  {
-    id: 10,
-    title: "Implement Basic Automation Techniques Using Artificial Intelligence (AI) Tools",
-    issuer: "Advanced Institute of Technology × StackTrek",
-    date: "2026-05-15",
-    fileName: "Implement Basic Automation Techniques Using AI Tools.pdf",
-  },
-  {
-    id: 11,
-    title: "Utilize Generative AI",
-    issuer: "Advanced Institute of Technology × StackTrek",
-    date: "2026-05-13",
-    fileName: "Utilize Generative AI.pdf",
   },
 ]
 

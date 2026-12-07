@@ -11,7 +11,7 @@ Certificates grid, with clean file names. No new components, fields or dependenc
 ## Scope
 - backend-dev: rename the 4 `SAUT-*.pdf` files in `public/Certificates/` (plain `mv`, same folder)
   to the names in api-contract.md.
-- ui-ux-dev: append 4 entries (ids 8–11) to the `certificates` array in
+- ui-ux-dev: add 4 entries (ids 8–11) at the top of the `certificates` array, before id 1, in
   `app/components/PortfolioGrid.tsx`, exactly as in api-contract.md. No other UI change.
 - qa-tester: add tests in `tests/` run with `node --test` (nothing to install).
 

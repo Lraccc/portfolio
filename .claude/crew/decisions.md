@@ -9,3 +9,4 @@
 - Program dates span May 11–15, 2026; use the completion date 2026-05-15.
 - Tests use Node's built-in runner (`node --test tests/`); nothing is installed.
 - Run tests with plain `node --test`: on Node 24, `node --test tests/` fails ("Cannot find module ...\tests"); bare `node --test` auto-discovers `tests/*.test.mjs`.
+- 2026-12-07: User asked for the new certificates to show first; ids 8–11 moved to the top of the array.

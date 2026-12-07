@@ -10,7 +10,7 @@ exact file names, shared by backend-dev (files) and ui-ux-dev (array). Only the 
 `fileName` is the bare name of a file in `public/Certificates/`; the UI links it as
 `/Certificates/${encodeURIComponent(fileName)}` (existing `certificateHref`).
 
-## New entries (append after id 7, in this order)
+## New entries (at the top of the array, before id 1, in this order)
 Issuer for all 4, exactly: `Advanced Institute of Technology × StackTrek` (`×` is U+00D7).
 
 | id | title | date | fileName (renamed from) |

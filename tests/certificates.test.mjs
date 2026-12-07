@@ -34,7 +34,7 @@ test("AC2: no file in public/Certificates starts with SAUT-", () => {
 })
 
 test("AC3: certificates array has 11 entries with unique ids 1-11", () => {
-  assert.deepEqual(certs.map((c) => c.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+  assert.deepEqual(certs.map((c) => c.id).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
 })
 
 for (const want of expectedNew) {
