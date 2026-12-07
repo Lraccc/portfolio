@@ -115,6 +115,14 @@ const projects = [
     category: "Web Development",
   },
   {
+    id: 9,
+    title: "Surplus Fund Management System — Backend API & Analytics Engine",
+    description:
+      "NestJS backend that collects foreclosure and surplus-property leads from multiple sources, hands qualified ones to the sales CRM, and powers the analytics dashboard, with close to twenty rounds of tests and load-tested uploads.",
+    imageUrl: "/ProjImages/surplus-fund.svg",
+    category: "Backend Development",
+  },
+  {
     id: 3,
     title: "Kul Joniel — Business Document & Quotation System",
     description:
@@ -138,6 +146,24 @@ const projects = [
       "Full-stack digital invitation site for a 200+ guest milestone birthday, with animated web invite, RSVP and attendance tracking, and synced guest photo/video uploads with a live event slideshow.",
     imageUrl: "/ProjImages/lola.gif",
     videoUrl: "/ProjVideos/lolas-80th.mp4",
+    category: "Web Development",
+  },
+  {
+    id: 7,
+    title: "Mark Robert & Donabelle — Wedding Invitation Website",
+    description:
+      "Wedding invitation website that opens from a wax-sealed envelope to the couple's song, with a live countdown, venue directions, gallery, attire guide, FAQs, RSVPs, and guest video greetings that only the couple can view.",
+    imageUrl: "/ProjImages/mark-robert-donabelle.webp",
+    videoUrl: "/ProjVideos/mark-robert-donabelle.mp4",
+    category: "Web Development",
+  },
+  {
+    id: 8,
+    title: "Maribel's 50th Birthday — Surprise Party Invitation Website",
+    description:
+      "Private invitation site for a surprise 50th birthday that asks guests to keep the secret, with the venue and one-tap directions, RSVPs with a message for the celebrant, a guest list, and greetings from guests who cannot attend.",
+    imageUrl: "/ProjImages/maribels-50th.webp",
+    videoUrl: "/ProjVideos/maribels-50th.mp4",
     category: "Web Development",
   },
 ]
