@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
-  <rect width="1600" height="1000" fill="#020817"/>
-  <text x="800" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="#f8fafc">Surplus Fund</text>
-  <text x="800" y="515" text-anchor="middle" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="#f8fafc">Management System</text>
-  <text x="800" y="605" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" fill="#3b82f6">Backend API &amp; Analytics Engine</text>
-</svg>

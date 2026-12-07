@@ -50,7 +50,8 @@ const expected = [
     title: "Surplus Fund Management System — Backend API & Analytics Engine",
     description:
       "NestJS backend that collects foreclosure and surplus-property leads from multiple sources, hands qualified ones to the sales CRM, and powers the analytics dashboard, with close to twenty rounds of tests and load-tested uploads.",
-    imageUrl: "/ProjImages/surplus-fund.svg", // F1: change to the real poster path
+    imageUrl: "/ProjImages/surplus-fund.png",
+    videoUrl: "/ProjVideos/surplus-fund.mp4",
     category: "Backend Development",
   },
 ]
@@ -59,8 +60,9 @@ test("AC1: public/ProjVideos contains the 2 new videos", () => {
   for (const f of ["mark-robert-donabelle.mp4", "maribels-50th.mp4"]) assert.ok(videos.includes(f), `missing: ${f}`)
 })
 
-test("AC2: public/ProjImages contains the 2 posters and the svg placeholder", () => {
-  for (const f of ["mark-robert-donabelle.webp", "maribels-50th.webp", "surplus-fund.svg"]) assert.ok(images.includes(f), `missing: ${f}`)
+test("AC2: public/ProjImages contains the 3 posters and no svg placeholder", () => {
+  assert.ok(!images.includes("surplus-fund.svg"), "surplus-fund.svg should be deleted")
+  for (const f of ["mark-robert-donabelle.webp", "maribels-50th.webp", "surplus-fund.png"]) assert.ok(images.includes(f), `missing: ${f}`)
 })
 
 test("AC3: every .mp4 in public/ProjVideos is 1,000,000-6,000,000 bytes", () => {

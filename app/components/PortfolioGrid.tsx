@@ -103,6 +103,7 @@ const projects = [
     title: "Portfolio Website",
     description: "Responsive portfolio site with smooth animations and modern design",
     imageUrl: "/ProjImages/portfolio.gif",
+    videoUrl: "/ProjVideos/portfolio-website.mp4",
     category: "Web Development",
   },
   {
@@ -119,7 +120,8 @@ const projects = [
     title: "Surplus Fund Management System — Backend API & Analytics Engine",
     description:
       "NestJS backend that collects foreclosure and surplus-property leads from multiple sources, hands qualified ones to the sales CRM, and powers the analytics dashboard, with close to twenty rounds of tests and load-tested uploads.",
-    imageUrl: "/ProjImages/surplus-fund.svg",
+    imageUrl: "/ProjImages/surplus-fund.png",
+    videoUrl: "/ProjVideos/surplus-fund.mp4",
     category: "Backend Development",
   },
   {

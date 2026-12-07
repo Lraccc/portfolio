@@ -14,7 +14,7 @@ const timelineEvents = [
   {
     year: 2023,
     title: "Started Programming Journey",
-    description: "CBegan learning web development with HTML, CSS, and JavaScript.",
+    description: "Began learning web development with HTML, CSS, and JavaScript.",
     details:
       "Started with online courses and tutorials, building my first websites and discovering my passion for creating digital experiences that solve real problems.",
   },
