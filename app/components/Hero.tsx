@@ -198,7 +198,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Hi! I’m Carl Janssen Tampus, a recent IT graduate from Cebu Institute of Technology – University who builds things using frontend and backend technologies. When I’m not coding, I’m usually gaming, cycling, or fixing whatever decided to stop working—from PCs and Android phones to washing machines, bicycles, motorcycles, and even air-cons. Basically, I’m that person who can’t walk past a broken thing without whispering “I can fix that”—whether it’s buggy code, a dying gadget, or life’s occasional plot twist 😄
+            I’m Carl Janssen Tampus, a recent IT graduate from Cebu Institute of Technology – University and a full-stack developer. I build web applications end to end, from responsive React and Next.js interfaces to Node.js and Spring Boot back ends. I enjoy turning complex problems into simple, reliable solutions, and I’m always learning new tools to do it better.
           </motion.p>
           <motion.div
             className="mt-10 flex items-center gap-x-6"
