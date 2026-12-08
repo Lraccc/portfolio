@@ -135,7 +135,7 @@
 
 /* Frosted-glass surface */
 .glass-card {
-  @apply bg-card/70 backdrop-blur-xl;
+  @apply bg-card/70;
   border: 1px solid hsl(var(--border) / 0.6);
 }
 
@@ -236,11 +236,21 @@
   will-change: transform;
 }
 
+/* Marquee rows: a compositor-run transform instead of Framer Motion's per-frame JS */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 130s linear infinite; }
+.animate-marquee-reverse { animation: marquee 155s linear infinite reverse; }
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-blob,
   .animate-float-slow,
   .animate-float-drift,
+  .animate-marquee,
+  .animate-marquee-reverse,
   .text-gradient-animated {
     animation: none !important;
   }

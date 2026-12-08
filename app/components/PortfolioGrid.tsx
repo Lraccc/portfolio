@@ -241,11 +241,11 @@ export default function PortfolioGrid() {
                   />
                   {/* Persistent bottom gradient for legibility + category pill */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-background/80 backdrop-blur px-3 py-1 text-xs font-semibold text-primary">
+                  <span className="absolute top-4 left-4 rounded-full bg-background/80 px-3 py-1 text-xs font-semibold text-primary">
                     {project.category}
                   </span>
                   {/* Description reveal on hover */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <p className="text-white text-center px-6 font-medium">{project.description}</p>
                   </div>
                 </div>

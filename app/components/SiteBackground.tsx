@@ -21,18 +21,18 @@ export default function SiteBackground() {
         }}
       />
 
-      {/* Drifting color blobs staggered down the page */}
-      <div className="absolute top-[12%] -left-32 h-[32rem] w-[32rem] rounded-full bg-primary/10 blur-3xl animate-blob" />
+      {/* Drifting color blobs staggered down the page. Gradients instead of a blur filter, which is re-applied every frame and lags scrolling. */}
+      <div className="absolute top-[12%] -left-32 h-[32rem] w-[32rem] bg-[radial-gradient(closest-side,var(--tw-gradient-stops))] from-primary/10 from-50% animate-blob" />
       <div
-        className="absolute top-[38%] -right-40 h-[34rem] w-[34rem] rounded-full bg-blue-500/10 blur-3xl animate-blob"
+        className="absolute top-[38%] -right-40 h-[34rem] w-[34rem] bg-[radial-gradient(closest-side,var(--tw-gradient-stops))] from-blue-500/10 from-50% animate-blob"
         style={{ animationDelay: "-8s" }}
       />
       <div
-        className="absolute top-[62%] -left-24 h-[30rem] w-[30rem] rounded-full bg-violet-500/10 blur-3xl animate-blob"
+        className="absolute top-[62%] -left-24 h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,var(--tw-gradient-stops))] from-violet-500/10 from-50% animate-blob"
         style={{ animationDelay: "-4s" }}
       />
       <div
-        className="absolute top-[85%] -right-16 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl animate-blob"
+        className="absolute top-[85%] -right-16 h-[28rem] w-[28rem] bg-[radial-gradient(closest-side,var(--tw-gradient-stops))] from-cyan-500/10 from-50% animate-blob"
         style={{ animationDelay: "-12s" }}
       />
     </div>

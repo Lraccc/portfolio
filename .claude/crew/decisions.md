@@ -34,3 +34,53 @@
 - User kept the GIFs but approved shrinking every GIF over 2 MB in place: at most 800px wide, same names,
   same frames and timing. Results: portfolio 9.8→2.8 MB, koda 3.5→1.3 MB, surplus-vision 2.2→1.6 MB,
   lola 3.6→2.3 MB.
+
+## 2026-12-08: Smooth scrolling + no laptop drag on touch screens
+- Touch fix: render OrbitControls only when `matchMedia("(pointer: fine)")` matches, the same test as CursorTrail. Root
+  cause checked: drei 10.6.1 uses three-stdlib's OrbitControls, not the copy in three/examples, and its `connect()` sets
+  `touch-action: none` on the canvas wrapper (three-stdlib/controls/OrbitControls.js:300). Rejected options:
+  - `useIsMobile()` (width < 768): it misses tablets, which have the same bug, and turns dragging off in narrow desktop
+    windows. It also returns false on its first render, so OrbitControls would mount and then unmount.
+  - `enableRotate={false}` on touch: `connect()` still sets `touch-action: none`.
+  - `pointerEvents: 'none'` on the Canvas: not needed, because R3F's listeners are passive and set no touch-action. OrbitControls
+    listens on that same wrapper, so on desktop it would stop dragging.
+  - `(any-pointer: coarse)`: it would also turn off mouse dragging on touchscreen laptops.
+  Accepted limit: on a touchscreen laptop whose main pointer is a trackpad, a finger swipe on the laptop still rotates it.
+- Scroll rotation: keep the scroll listener and store the total in a ref that `useFrame` reads. Rejected: reading
+  `window.scrollY` inside useFrame. It can force a layout every frame and changes the rotation after a mid-page reload.
+- Cards: drop `backdrop-blur-xl` from `.glass-card` and keep `bg-card/70`, since what is behind the cards is already soft
+  (glows at 10%, grid at 12%). Also drop the 2 blurs that sit over the project GIFs. The Header keeps its one blur. Rejected:
+  blur on desktop only (`lg:`), which is more code, and desktops scroll better without it too. Also rejected: a more opaque
+  card, since nothing sharp shows through.
+- Glows: radial gradients (`closest-side`, `from-<color>/10 from-50%`) instead of `blur-3xl`. The drift animation stays,
+  because the compositor runs it cheaply. The classes compile with the installed Tailwind 3.4.17. Rejected: keeping the blur and
+  stopping the drift, which loses the drift while the gradient is cheaper to draw anyway. Also rejected: bigger boxes to match the
+  blur's reach exactly, which means more edits for a difference that does not show at 10%.
+- Marquee: CSS keyframes in globals.css, the same pattern as `.animate-float-drift`, with the same 22s and 28s and the same
+  directions. Both classes are added to the reduced-motion list like every other animation. Row 2 uses the existing `text-gradient`.
+  Rejected options:
+  - Keeping `text-gradient-animated` on row 2: it repaints 4 copies of text-9xl every frame.
+  - A new static multi-stop gradient class: more CSS for nearly the same look.
+  - Animations in tailwind.config.js: a config file.
+- Texture: `Material.006_baseColor.jpeg` goes from 4096 to 2048 with the same name and format, saved as JPEG q90 4:4:4 with the installed PIL. The
+  trial went from 2,537,813 to 735,627 bytes, and GPU memory from about 89 MB to about 22 MB. Rejected options:
+  - 1024: the keyboard and the edges may look soft.
+  - WebP or KTX2: needs a gltf edit or extra tools.
+  - Geometry compression: needs an install, and it only speeds up the first load, not scrolling. It is offered to the user as O1.
+- Not done:
+  - Stopping the cursor trail when idle: desktop only, small cost, and the code is `@ts-nocheck`.
+  - GIF conversion: the user kept the GIFs.
+  - next.config image optimization: a config file, and it can cost money on Vercel.
+  - Deleting the unreferenced `Display_baseColor1.png`: it is never downloaded.
+  - The Hero role text keeps its animated gradient: it is one short line.
+- Found, not fixed: each marquee row is only as wide as the screen, so `-50%` is half a screen and the row snaps back
+  once per loop. The CSS version keeps this exactly. A seamless loop is optional O2 and would change the speed on phones.
+- 2026-12-09: User decisions: A1 and A2 approved, O1 declined for now, O2 approved. O2 is now part of T5. Both marquee
+  rows get `w-max`, so `-50%` is exactly 2 of the 4 identical copies and the loop no longer jumps. The durations are
+  130 s and 155 s. At desktop size (`md:text-9xl`), one loop is 4920 px and 4584 px, measured by the Team Lead in Chrome,
+  so the speeds are about 38 and 30 px/s. That is the middle of today's desktop speeds (33-43 and 26-34 px/s at 1440-1912
+  px wide). I chose 155 s over the suggested 150 s because it keeps today's row-2/row-1 speed ratio (0.78 against today's
+  0.79; 150 s gives 0.81). Phones (`text-7xl`) move about 2.4x faster than today, which matches what the user was told.
+  Rejected: `w-max` with the old 22 s and 28 s, which would be 5-7x faster on desktop.
+- 2026-12-09: User approved T7: `handleVisibilityChange` in `hooks/useCanvasCursor.ts` calls `render()` only once the trail exists (`if (lines.length)`), because showing the tab again before the first mouse move threw "Cannot read properties of undefined (reading 'update')" (an old bug the Team Lead found in Chrome). The idle-stop optimization stays out of scope.
+- 2026-12-09: T7 revised (user approved): delete `handleVisibilityChange` and its `visibilitychange` listener in `hooks/useCanvasCursor.ts`. Browsers already pause requestAnimationFrame in hidden tabs, and the handler caused two old bugs: an exception when the tab was shown before the first mouse move, and one extra render loop per hide and show (Team Lead measured 39 redraws/s after the first move, 132/s after 3 tab switches). Rejected: the first T7's `if (lines.length) render()` guard, which fixes only the exception and keeps code the browser makes unnecessary.

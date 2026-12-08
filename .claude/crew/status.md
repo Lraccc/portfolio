@@ -23,3 +23,27 @@
 - [x] video-maker: re-filmed Featured Projects (4 filters, new cards), watch-video, timeline (typo gone), mobile shots; portfolio-website.mp4 5.9 MB
 - [x] User: no music, ship the videos silent
 - [x] F1 + F2 shipped silent (user: no music): 20/20 tests, build OK, files served, reviewer 0 blockers; Chrome click test skipped (extension disconnected). spec.md lines 25, 85, 91-93 still describe the pre-F1 state
+
+## 2026-12-08: Smooth scrolling, no laptop dragging on touch screens
+- [x] Team Lead: GBrain recall found nothing related
+- [x] architect: spec + api-contract + decisions
+- [x] Team Lead baseline (prod build, headless Chrome over CDP, Intel HD GPU; script in the session scratchpad): phone swipe on the laptop scrolls 0 px (control swipe on hero text: 285 px); phone (Pixel 7, 4x CPU): 259/448 frames > 25 ms, p95 40.1 ms; desktop 1440x900: 36/212, p95 27.7 ms
+- [x] Team Lead: confirmed O2 in Chrome: each marquee row travels 951 px per loop, one copy is 2,428 px (row 2: 2,292 px), so it jumps back
+- [x] User approved (2026-12-09): all 6 fixes incl. look changes (A1), phones and tablets (A2), fix the marquee jump (O2). O1 (compress scene.bin): not now
+- [x] architect: folded O2 into T5 (w-max rows, 130 s / 155 s loops)
+- [x] backend-dev: T6 texture 4096 -> 2048: 2,537,813 -> 735,627 bytes, 2048x2048 JPEG, scene.gltf/bin unchanged (Team Lead re-checked)
+- [x] ui-ux-dev: T1-T5, no deviations; build OK
+- [x] qa-tester: tests/smoothness.test.mjs, 20 static tests (T1.1-T6.3); 40/40 pass with bare `node --test`; 16 of 20 fail on HEAD code (the other 4 guard unchanged things: T1.3, T4.3, T6.2, T6.3)
+- [x] reviewer: 0 must, 0 should, 3 nice-to-have. Fixed: unused `useLoader` import (ui-ux-dev), T3.2 ignores comments (qa-tester). Kept: `node:path` import in the test (Team Lead allowed it)
+- [x] Team Lead after-measurement (same script, same settings): phone swipe on the laptop 0 -> 285 px; phone 4x CPU frames > 25 ms median 259 -> 85 of 448 (runs 212-337 -> 51-208); desktop 36 -> 22 of 212 (runs overlap, so within noise); p95 unchanged (40 / 27 ms)
+- [x] Team Lead browser checks: before/after screenshots match in dark + light (mean pixel diff < 1 on card sections; hero shapes are random, marquee moved as planned); desktop drag rotates the laptop, wheel over it scrolls; marquee half-row = exactly 2 copies (seamless); build 198 -> 197 kB first load
+- [x] Team Lead found an old console exception (cursor trail: tab hidden + shown before the first mouse move); user approved fixing it (T7, one-line guard)
+- [x] reviewer re-review: same handler stacks a render loop per tab switch; Team Lead confirmed with a CDP repro: 39 -> 132 trail redraws/s after 3 switches. User approved deleting the handler (T7 revised, replaces the guard)
+- [x] User asked for a more professional hero intro; chose the "Concise and professional" draft; ui-ux-dev updated Hero.tsx:201
+- [x] T7 revised: architect spec, ui-ux-dev deleted the handler, qa-tester rewrote T7.1 (fails on HEAD)
+- [x] reviewer re-review 2: 0 must, 0 should; loop stacking resolved
+- [x] Team Lead final: `node --test` 41/41, build OK (197 kB first load); CDP repro on the final build: no exception on hide/show before the first mouse move, trail 52 -> 57 redraws/s after 3 switches (was 39 -> 132)
+- [x] Team Lead interleaved A/B (old build exported with git archive on :3006 vs new on :3005, 6 runs each, alternating, nothing else running): desktop slow frames 31.5 -> 4.5, p95 26.8 -> 13.5 ms, main thread 2.45 -> 1.30 s; phone (Pixel 7, 4x CPU) slow frames 403 -> 291 of ~446, p95 53.4 -> 40.1 ms, main thread 15.5 -> 11.4 s, JS 3.57 -> 1.00 s. Earlier single runs were too noisy to use
+- [x] Team Lead experiment: hiding the 7 GIFs barely changes phone cost (297.5 vs 298.5 slow frames), so GIFs are not the next lever; remaining phone cost is the rendering pipeline
+- [x] Cleanup: temp folder .ab-before, servers, headless Chrome and the Chrome tab removed; GBrain notes saved (8)
+- [x] Committed + pushed to master (user approved 2026-12-09): smoothness commit + intro commit

@@ -165,23 +165,10 @@ const useCanvasCursor = (enabled = true) => {
         resizeCanvas();
     };
 
-    // Pause the RAF loop entirely while the tab is backgrounded so a
-    // switched-away tab doesn't keep redrawing 12 trails forever.
-    function handleVisibilityChange() {
-        if (document.hidden) {
-            ctx.running = false;
-        } else if (!ctx.running) {
-            ctx.running = true;
-            render();
-        }
-    }
-
     useEffect(() => {
         if (!enabled) return;
 
         renderCanvas();
-
-        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         return () => {
             ctx.running = false;
@@ -189,7 +176,6 @@ const useCanvasCursor = (enabled = true) => {
             document.removeEventListener('touchstart', onMousemove);
             document.body.removeEventListener('orientationchange', resizeCanvas);
             window.removeEventListener('resize', resizeCanvas);
-            document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
     }, [enabled]);
 };

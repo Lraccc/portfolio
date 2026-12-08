@@ -1,12 +1,12 @@
 "use client"
 
-import { useRef, useEffect, useState } from 'react'
-import { Canvas, useFrame, useLoader } from '@react-three/fiber'
+import { useRef, useEffect, useState, type RefObject } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
 interface LaptopModelProps {
-  scrollRotation: number
+  scrollRotation: RefObject<number>
 }
 
 function LaptopModel({ scrollRotation }: LaptopModelProps) {
@@ -18,7 +18,7 @@ function LaptopModel({ scrollRotation }: LaptopModelProps) {
     if (meshRef.current) {
       // Combine base orientation, auto-rotation animation, and scroll-based rotation
       const autoRotation = Math.sin(state.clock.elapsedTime * 0.5) * 0.1
-      const targetRotation = baseRotation + scrollRotation + autoRotation
+      const targetRotation = baseRotation + scrollRotation.current + autoRotation
       
       meshRef.current.rotation.y = THREE.MathUtils.lerp(
         meshRef.current.rotation.y,
@@ -40,7 +40,9 @@ function LaptopModel({ scrollRotation }: LaptopModelProps) {
 }
 
 export default function Laptop3D() {
-  const [scrollRotation, setScrollRotation] = useState(0)
+  // Touch screens get no OrbitControls: it sets touch-action: none, so a swipe on the laptop could not scroll the page.
+  const hasMouse = window.matchMedia("(pointer: fine)").matches
+  const scrollRotation = useRef(0)
   const [isVisible, setIsVisible] = useState(true)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -53,7 +55,7 @@ export default function Laptop3D() {
 
       // Update rotation based on scroll direction and amount
       // Divide by 500 to control rotation speed (higher = slower rotation)
-      setScrollRotation((prev) => prev + scrollDelta / 500)
+      scrollRotation.current += scrollDelta / 500
 
       lastScrollY = currentScrollY
     }
@@ -99,13 +101,15 @@ export default function Laptop3D() {
         <LaptopModel scrollRotation={scrollRotation} />
 
         {/* Controls */}
-        <OrbitControls
-          enableZoom={false}
-          enablePan={false}
-          autoRotate={false}
-          maxPolarAngle={Math.PI / 2}
-          minPolarAngle={Math.PI / 3}
-        />
+        {hasMouse && (
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            autoRotate={false}
+            maxPolarAngle={Math.PI / 2}
+            minPolarAngle={Math.PI / 3}
+          />
+        )}
       </Canvas>
     </div>
   )
