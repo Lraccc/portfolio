@@ -24,6 +24,11 @@ import {
   SiRender,
   SiFigma,
   SiCanva,
+  SiTypescript,
+  SiFramer,
+  SiExpress,
+  SiPostgresql,
+  SiJest,
 } from 'react-icons/si';
 import { IconType } from 'react-icons';
 import { FaMicrosoft, FaCode } from 'react-icons/fa6';
@@ -168,6 +173,41 @@ const iconMap: IconMap = {
     icon: FaCode,
     color: 'text-blue-600',
     url: 'https://code.visualstudio.com/'
+  },
+  'React': {
+    icon: SiReact,
+    color: 'text-cyan-500',
+    url: 'https://react.dev/'
+  },
+  'TypeScript': {
+    icon: SiTypescript,
+    color: 'text-blue-600',
+    url: 'https://www.typescriptlang.org/'
+  },
+  'Framer Motion': {
+    icon: SiFramer,
+    color: 'text-blue-500',
+    url: 'https://www.framer.com/motion/'
+  },
+  'React Native': {
+    icon: SiReact,
+    color: 'text-cyan-500',
+    url: 'https://reactnative.dev/'
+  },
+  'Express': {
+    icon: SiExpress,
+    color: 'text-black dark:text-white',
+    url: 'https://expressjs.com/'
+  },
+  'PostgreSQL': {
+    icon: SiPostgresql,
+    color: 'text-sky-600',
+    url: 'https://www.postgresql.org/'
+  },
+  'Jest': {
+    icon: SiJest,
+    color: 'text-pink-600',
+    url: 'https://jestjs.io/'
   }
 };
 

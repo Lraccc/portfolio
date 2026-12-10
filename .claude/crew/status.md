@@ -47,3 +47,14 @@
 - [x] Team Lead experiment: hiding the 7 GIFs barely changes phone cost (297.5 vs 298.5 slow frames), so GIFs are not the next lever; remaining phone cost is the rendering pipeline
 - [x] Cleanup: temp folder .ab-before, servers, headless Chrome and the Chrome tab removed; GBrain notes saved (8)
 - [x] Committed + pushed to master (user approved 2026-12-09): smoothness commit + intro commit
+
+## 2026-12-10: Curated tech stack
+- [x] architect: spec (4 categories / 19 items, binding table, 7 new iconMap entries) + decisions; api-contract unchanged (no backend)
+- [x] ui-ux-dev: rewrote the `techStack` array in app/components/TechStack.tsx (data only) + added the 7 `iconMap` entries in lib/techIcons.tsx; the JSX region is byte-identical to HEAD
+- [x] backend-dev: no-op confirmed (no backend, no API routes, `public/` untouched)
+- [x] qa-tester: tests/techstack.test.mjs, 17 tests (AC1-AC17); suite 58/58; 6 pass / 11 fail against the original HEAD code
+- [x] reviewer: 0 must fix, 4 should fix, 6 nice to have. Verified the "Must NOT change" list byte-for-byte (the JSX region diffs clean against HEAD)
+- [x] Team Lead: `npm run build` passes from `C:\Projects\portfolio` (capital P); browser check in dark and light: 4 cards in one row, 19/19 linked icons, 0 console errors
+- [x] Team Lead: fixed the reviewer's AC16 finding (the test asserted the two source files were still dirty, so it failed after a commit); qa-tester dropped the two positive assertions
+- [x] User approved fixing the Tailwind content glob (`./lib/**/*.{ts,tsx}`) after the reviewer found the icon brand colours were never generated — the icons rendered monochrome. Backup at tailwind.config.js.bak. All 19 icons now show their brand colour; the monochrome marks (Next.js, Express, Vercel, 3js, GitHub) flip white in dark and black in light
+

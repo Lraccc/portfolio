@@ -1,143 +1,174 @@
-# review: Smooth scrolling + no laptop drag on touch screens (T1-T6)
+# review: Curated tech stack (fewer, real tools — data-only change)
 
-Scope: the uncommitted `git diff` (Laptop3D.tsx, Marquee.tsx, PortfolioGrid.tsx, SiteBackground.tsx, globals.css, the resized
-`Material.006_baseColor.jpeg`, the crew docs) and the untracked `tests/smoothness.test.mjs`, checked against spec.md (A1, A2 and O2
-approved 2026-12-09) and api-contract.md. The (browser) criteria and the production build are left to the Team Lead's run. The
-previous review (F1 + F2) is in git history.
+Scope: the uncommitted `git diff` (`app/components/TechStack.tsx`, `lib/techIcons.tsx`, the crew docs) and the untracked
+`tests/techstack.test.mjs`, checked against spec.md ("Curated tech stack", 23 acceptance criteria) and api-contract.md (no
+change for this feature). The (browser) criteria 18-23 are left to the Team Lead's run; criterion 17 (`npm run build`) I ran
+myself and it passes.
+
+The highest-risk part of this change is the "Must NOT change" list, so I checked it byte-for-byte rather than by eye.
 
 ## Verified OK
-- **T1** Laptop3D.tsx:44, 104-112: OrbitControls renders only when `matchMedia("(pointer: fine)")` matches, with the same props.
-  Reading `window` during render is safe: Hero.tsx:14-15 is the only importer and uses `ssr: false`, so the component never
-  renders on the server. The server and the first client render both show the `loading` placeholder, so nothing mismatches on
-  hydration. The module's top level does not touch `window`.
-- **T1** root cause, checked in node_modules: three-stdlib OrbitControls.js:300 sets `touch-action: none` in `connect()`, and :309
-  sets it back to `auto` in `dispose()`. R3F 9.3 sets no touch-action, and its pointer and wheel listeners are passive. Only
-  click, contextmenu and dblclick are not passive, and those don't block scrolling. R3F still points the default camera at the
-  origin, as the spec says.
-- **T1** desktop: the same OrbitControls as before. `onMouseWheel` (OrbitControls.js:725-727) returns before `preventDefault()`
-  when `enableZoom` is false, so the wheel over the laptop still scrolls the page.
-- **T4** Laptop3D.tsx:21, 45, 58: same sum (`+= scrollDelta / 500`), same direction, same lerp in `useFrame`. Each frame reads the
-  ref directly instead of waiting for a re-render, so the value is at most one frame newer. Off-screen scrolling still adds up,
-  as the old state did. `RefObject<number>` matches @types/react 19.1.9, where `current` is a plain `number`.
-- Imports: none newly unused. Marquee's framer-motion import was removed together with its last use.
-- `tsc --noEmit`: no errors in any changed file. The only error is an older one in `components/ui/drawer.tsx`. This check
-  matters because `next.config.mjs` has `ignoreBuildErrors: true`, so `npm run build` would not catch type errors.
-- **T2** globals.css:138, PortfolioGrid.tsx:244 and 248: the blur is gone, and `bg-card/70` and the border stay. All 4
-  `.glass-card` uses also carry `.glow-card` (`position: relative; isolation: isolate`). So dropping `backdrop-filter` changes no
-  stacking order, no containing block and no rounded-corner clipping. No card holds a fixed-position or portal child. The pill
-  and the hover overlay are positioned without a z-index, so they still paint in DOM order. The Design Process dots show
-  through the cards at about 4% alpha, about 1 RGB level, so they can't be seen.
-- **T3** SiteBackground.tsx:24-37: the classes compile to valid CSS. Checked in a fresh Tailwind 3.4.17 build in the scratchpad
-  and in the `.next` CSS present at review time (`8ee3be406f4fa850.css`):
-  `radial-gradient(closest-side, hsl(var(--primary)/0.1) 50%, hsl(var(--primary)/0))`. The `--tw-gradient-*-position` defaults
-  are empty in the `*` base block. The gradient is transparent past `closest-side`, so `rounded-full` is no longer needed.
-  Positions, sizes, `animate-blob`, the delays and the colors stay. `--primary` still follows light and dark.
-- **T5** Marquee.tsx:8, 24: the loop is seamless. `w-max` makes each row 4 x (copy + 32 px of `mx-4`), so `-50%` is exactly 2
-  copies including their margins, and copy 3 lands where copy 1 started. 2 copies are wider than any screen (about 2,800 px even
-  at `text-7xl`), so the right edge never shows a gap. The directions are unchanged. Row 1 goes from 0 to -50% (left). Row 2,
-  with `reverse`, goes from -50% to 0 (right), like the old `x: ["-50%", "0%"]`.
-- **T5** It works as a server component: no hooks, no handlers, no client-only imports, and its only importer (page.tsx) is a
-  server component. `w-max` is generated. No Tailwind utility or second `@keyframes marquee` collides. No `duration-*` class is on
-  the rows (tailwindcss-animate also maps those to `animation-duration`).
-- Reduced motion (globals.css:248-257): both marquee classes were added, and the blobs were already in the list.
-  `text-gradient-animated` is rightly kept, because Hero.tsx:39 still uses it.
-- **T6**: a 2048x2048 baseline RGB JPEG, 4:4:4, 735,627 bytes, in the same format as the HEAD original (4:4:4, no ICC or EXIF).
-  It is the only changed file in `public/`. scene.gltf and scene.bin are untouched, as the contract says. package.json,
-  next.config.mjs and tailwind.config.js are unchanged.
-- tests/smoothness.test.mjs: its 20 tests map 1:1 to the 20 (static) criteria. CRLF is normalized, and the JPEG walk and the
-  rule slicing follow the spec's recipe. None is vacuous. Run against HEAD code (exported read-only into the scratchpad), 16 fail.
-  The 4 that pass (T1.3, T4.3, T6.2, T6.3) guard things that must stay unchanged. T3.1 is stricter than the spec, because it
-  checks the whole comment-stripped file and not only classNames, which is fine. `node --test` gives 40/40 passing.
-- Crew docs: spec, api-contract and decisions match the code. In decisions.md, the 2026-12-09 entry replaces the 12-08 marquee
-  lines (22 s/28 s, "the loop jump stays").
-- Accepted limits, no action needed: on a touchscreen laptop whose main pointer is a trackpad, a finger swipe still rotates the
-  laptop (decisions.md). `hasMouse` is read again only when Laptop3D re-renders. So a 2-in-1 that switches mode without a reload
-  catches up only after the laptop scrolls out of view and back. When the controls unmount, `dispose()` sets touch-action back to
-  `auto`.
+
+**The unchanged-design list holds byte-for-byte.** The region of `app/components/TechStack.tsx` from
+`export default function TechStack()` to end-of-file is **byte-identical** to HEAD (I diffed the two regions: no output,
+exit 0). That region contains every literal on the spec's list — the `<section id="skills" className="scroll-mt-24 py-20">`
+wrapper, the eyebrow `Skills`, `<span className="text-gradient">Tech Stack</span>`, the paragraph
+`Technologies and tools I use to bring ideas to life`, the heading `motion.div` (`initial`/`whileInView`/`viewport`/
+`transition={{ duration: 0.5 }}`/`className="text-center mb-16"`), the grid `grid grid-cols-1 md:grid-cols-2
+lg:grid-cols-4 gap-8`, the card `group glow-card glass-card rounded-2xl p-6`, the card header row, the gradient icon box,
+the `h3`, the `<ol className="space-y-3">`, the `<li className="flex items-center gap-3">`, the number span
+`{i + 1}.`, the `<TechIcon tech={item} className="h-5 w-5 flex-shrink-0" />`, and the card's
+`transition={{ duration: 0.5, delay: index * 0.1 }}`. The `"use client"` directive, the `motion` import and the `TechIcon`
+import are unchanged. The only edit above the JSX is the heroicons import line, which the spec explicitly requires
+(the 4 unused icons removed, the 4 used ones kept).
+
+**`lib/techIcons.tsx` diff is additive only** (40 insertions, 0 deletions). The `TechInfo` / `IconMap` types, the
+`TechIcon` component, the `iconMap: IconMap` declaration and the plain-text fallback (`if (!iconInfo)`) are untouched. All
+25 pre-existing `iconMap` entries are present with byte-identical values — the diff adds only the import names and the 7 new
+entries.
+
+**Data matches the binding table exactly.** 4 categories in order (`Frontend`, `Backend`, `Database`,
+`Tooling & Delivery`), 19 item strings in the spec's order, all 4 `items:` literals matching character for character. The
+category `icon:` fields use `CodeBracketIcon`, `ServerIcon`, `CircleStackIcon` and `WrenchScrewdriverIcon` as specified, and
+the import line is exactly the one the spec gives. No removed string survives in `TechStack.tsx`.
+
+**Correctness.** All 19 item strings resolve to an `iconMap` key — I parsed the object and confirmed 0 missing (this is the
+check that catches a silent plain-text fallback). `iconMap` has 32 keys with **no duplicate keys**; `React` and `React
+Native` are distinct keys that share the `SiReact` component, so their `aria-label`s differ ("Visit React website" vs
+"Visit React Native website") and there is no duplicate-`aria-label` problem. `SiReact` is imported once (line 5) and used
+three times (the pre-existing `React + Vite`, plus `React` and `React Native`). Every icon component referenced is
+imported: `SiReact`, `SiTypescript`, `SiFramer`, `SiExpress`, `SiPostgresql` and `SiJest` are all in the `react-icons/si`
+import block, and all six exist in the installed react-icons 5.5.0 — I confirmed `declare const <name>` in
+`node_modules/react-icons/si/index.d.ts` and that they are runtime exports (`typeof === "function"`). `SiReactnative` does
+not exist in react-icons 5.5.0 and is referenced nowhere in the repo. The four heroicons all resolve at runtime. The
+`iconMap` object literal is valid TypeScript.
+
+**Build.** `npm run build` passes (AC17): compiled successfully, 4/4 static pages generated. `npx tsc --noEmit` reports only
+the pre-existing `vaul` error in `components/ui/drawer.tsx`, which is unrelated to this change and masked by
+`next.config.mjs`'s `ignoreBuildErrors: true`.
+
+**Security.** No secrets, no `.env` access, no data fetching, no new third-party scripts, no new dependency. `package.json`
+is untouched (`react-icons` still `^5.5.0`). The 7 new URLs are plain `https://` links to official project sites, and the
+`TechIcon` link wrapper still carries `target="_blank" rel="noopener noreferrer"` plus an `aria-label`.
+
+**Accessibility.** The link wrapper keeps `target="_blank"`, `rel="noopener noreferrer"` and
+`aria-label={`Visit ${tech} website`}`. `aria-label` values are unique because the 19 item strings are unique. The icon
+sizing classes `h-5 w-5 flex-shrink-0` are present in the built CSS.
+
+**Scope.** `git diff --numstat` shows only `app/components/TechStack.tsx` (7+/27-) and `lib/techIcons.tsx` (40+/0-) as
+source changes, plus the three crew docs. `package.json`, `tailwind.config.js`, `next.config.mjs` and `api-contract.md` are
+untouched, as the spec requires.
+
+**Test file.** `tests/techstack.test.mjs` maps 1:1 to the 17 static criteria and all of them have a real assertion against
+the source. `node --test` gives 58/58 passing across the whole `tests/` directory. The parser helpers are sound: I verified
+`techArrayBody` finds the array's real end (no earlier `\n]\n`), `iconEntries` extracts the right key blocks, and
+`importSources` correctly returns `["react-icons/si","react-icons","react-icons/fa6"]` for `lib/techIcons.tsx`.
 
 ## Must fix
 None.
 
 ## Should fix
-None.
+
+1. **`tailwind.config.js:6-12` — the `content` globs do not include `./lib/`, so none of the 19 icon colour classes is
+   ever generated.** The globs are `./pages/**`, `./components/**`, `./app/**`, `./src/**` and root-level `*.{js,ts,jsx,tsx,mdx}`.
+   Every colour string in `lib/techIcons.tsx` is therefore invisible to Tailwind's scanner. I verified this three ways:
+   (a) a fresh `npm run build` produces a CSS bundle whose only `text-<colour>` utilities are `text-blue-500`,
+   `text-green-500`, `text-purple-500`, `text-yellow-500` — exactly the four that also appear in `app/components/Services.tsx`;
+   (b) running the Tailwind CLI with the repo's real config gives `text-sky-600` → 0 occurrences while the control
+   `text-blue-500` → 1; (c) no file under `app/`, `components/` or `hooks/` contains any of the icon colour strings.
+   Consequence: all 19 brand icons render in the inherited foreground colour instead of their brand colour — including the
+   7 new entries (`text-cyan-500` ×2, `text-blue-600`, `text-blue-500`, `text-black dark:text-white`, `text-sky-600`,
+   `text-pink-600`) and the pre-existing ones. The icons are still *visible* in both themes (body sets
+   `@apply text-foreground`, near-black in light and near-white in dark, on a `--card` background of the opposite value), so
+   browser criterion 20 still passes, but the "brand colour" intent of the spec's colour column does not.
+   **This is pre-existing, not a regression from this diff** — `lib/` was never in the content globs (`git log -p --follow
+   tailwind.config.js` shows no `./lib` glob ever added) and HEAD had the same problem for its 8 categories. Flagging it
+   because this feature adds 7 new entries whose colour column the spec treats as binding, and because it is the kind of
+   defect that is invisible in the code diff but visible on the page.
+   **Fix (one line, but it is out of scope for this feature — spec.md:155 and :268 say `tailwind.config.js` must not
+   change, so this needs the Team Lead's and the architect's OK):** add `"./lib/**/*.{ts,tsx}"` to the `content` array in
+   `tailwind.config.js`, then rebuild. Owner: Team Lead / architect to approve, ui-ux-dev to apply.
+
+2. **`tests/techstack.test.mjs:148` (AC7) — the per-category icon regex can match across category blocks, so a wrong icon
+   assignment passes.** The regex is `category:\s*"<cat>"[\s\S]*?icon:\s*<Icon\b`, and `[\s\S]*?` happily crosses the `},`
+   that ends one category object and reaches the *next* category's `icon:`. I confirmed this: with `Frontend` wired to
+   `ServerIcon` and `Backend` to `CodeBracketIcon`, the AC7 assertion still passes. The same cross-block reach would let the
+   `WrenchScrewdriverIcon` check match an earlier category.
+   **Fix:** slice the array into the four per-category objects first (e.g. split the body on `\n  {` and match the icon
+   inside each chunk), then assert the icon inside each chunk. Owner: qa-tester.
+
+3. **`tests/techstack.test.mjs:51, 164-169` (AC9) — cannot detect a duplicate `iconMap` key.** `iconEntries` collects into
+   a `Map`, which silently keeps only the last value for a repeated key. I confirmed that a source with `'React'` written
+   twice still yields a parsed key list where `'React'` appears once, so `assert.equal(keys.filter(...).length, 1)` passes.
+   AC9 therefore cannot prove the "no duplicate keys" property it is meant to guard, and a duplicated `React` entry would
+   also break AC10 (it would then assert against the *last* block only).
+   **Fix:** count raw key occurrences in the source (e.g. `body.match(/^\s*'React':\s*\{/gm).length`) instead of counting
+   the deduped `Map` keys. Owner: qa-tester.
+
+4. **`tests/techstack.test.mjs:238, 254-261` (AC13) — fails when git is unavailable, because `react-icons/fa6` is missing
+   from `ALLOWED_IMPORTS`.** The import-source comparison falls back to `head === null ? [] : ...` when `git show` fails, so
+   *every* current import is treated as new. `react-icons/fa6` is a pre-existing, legitimate import in `lib/techIcons.tsx`
+   but is not in `ALLOWED_IMPORTS` (`["react-icons", "react-icons/si", "@/lib/techIcons", "framer-motion",
+   "@heroicons/react/24/outline"]`), so the assertion `unexpected new import source in lib/techIcons.tsx: react-icons/fa6`
+   fires. I confirmed this by simulating the `head === null` branch. Today it passes only because `react-icons/fa6` was
+   already in HEAD, so it never shows up in the "new imports" set.
+   **Fix:** add `"react-icons/fa6"` to `ALLOWED_IMPORTS`, and/or skip the import-source comparison when `head === null`
+   (the way the dependency-set comparison above it already does). Owner: qa-tester.
 
 ## Nice to have
-1. **app/components/Laptop3D.tsx:4**: `useLoader` is imported but never used. It was unused before this change too.
-   Fix: remove it from the import. Owner: ui-ux-dev.
-2. **tests/smoothness.test.mjs:92-94** (T3.2): it counts `radial-gradient` and `animate-blob` in the raw file, comments included,
-   so a future comment that names either one breaks an exact count. Fix: count in `stripComments(src)`. Owner: qa-tester.
-3. **tests/smoothness.test.mjs:5, 7-8**: it imports `node:path`, but the spec's qa-tester section says to use only `node:test`,
-   `node:assert/strict` and `node:fs`, as the two existing tests do. It is harmless, because node:path is built in.
-   Fix: ``const rel = (p) => new URL(`../${p}`, import.meta.url)`` (the fs functions accept URLs), then drop the path import and
-   `root`. Owner: qa-tester.
 
-## Re-review: T7 + nice-to-haves
-Scope: T7 in hooks/useCanvasCursor.ts, the `useLoader` import in Laptop3D.tsx, and the T3.2 and new T7.1 tests, checked against
-spec.md T7. No other app file changed since the review above.
+1. **`lib/techIcons.tsx:52-176`** — the 13 entries this feature no longer uses (`React + Vite`, `MySQL`, `MongoDB`,
+   `Microsoft Azure`, `Google Cloud Platform`, `Docker`, `shadcn/ui`, `Axios`, `Hibernate`, `Figma`, `Canva`, `VS Code`,
+   `VS Code + Claude Code`) are still in the map. The spec deliberately keeps them (out of scope, because `TechIcon` is an
+   exported component), so this is not a defect — just a cleanup opportunity for a separate change. Fix: delete the 13
+   entries once nothing else imports `TechIcon`.
 
-### Verified OK
-- **T7** hooks/useCanvasCursor.ts:173-177 is correct. When the tab comes back, `ctx.running` is still set to true, and `render()`
-  runs only if `lines` exists. I checked this with a simulation in the scratchpad. It runs the hook's real code with a stub DOM and
-  an rAF queue that pauses while the tab is hidden. On hide and show before the first mouse move, HEAD throws "Cannot read
-  properties of undefined (reading 'update')", and the new code doesn't. The first mouse move then builds the 12 lines and starts
-  exactly one loop, because `onMousemove` calls `render()` while `running` is still true. After the trail has started, a tab
-  switch restarts it as before.
-- Laptop3D.tsx:4: `useLoader` is removed, and that is the only change to the file.
-- tests/smoothness.test.mjs:92: T3.2 now counts in comment-stripped code. T7.1 (lines 202-210) checks what spec criterion T7.1
-  says: the body has `ctx.running = true` and the guarded call, and every `render()` in it is guarded. It isn't vacuous, because
-  HEAD's bare `render();` fails it. `node --test` gives 41/41 passing.
-- Nice to have 3 above (the `node:path` import) is still open. It is optional.
+2. **`tests/techstack.test.mjs:99` (AC3) and `:302` (AC15) — two vacuous assertions.** AC3 asserts
+   `deepEqual(EXPECTED_ITEMS.map((a) => a.length), [7, 4, 2, 6])` and AC15 asserts `equal(PREEXISTING_KEYS.length, 25)`:
+   both compare a test-file literal against another test-file literal, so they can never fail regardless of the source.
+   The real coverage in both tests is the assertion next to them. Fix: drop the two self-comparisons, or replace them with
+   a check against the parsed source (e.g. `itemArrays(src).map((a) => a.length)`).
 
-### Must fix
-None.
+3. **`tests/techstack.test.mjs:309-324` (AC16) — the remaining check is still repo-wide dirty-state dependent.** qa-tester
+   has fixed the post-commit failure (see "Resolved during review"), but the negative half still fails if *any* unrelated
+   file is dirty in the working tree — a developer's scratch edit, a `.claude/settings.local.json` change, a stray editor temp
+   file. That is the spec's own criterion 16 wording, so it is not a test bug, but it will make the suite flaky for anyone
+   with an unrelated pending change. Fix: restrict the check to the feature's own paths (e.g. compare `git diff --name-only
+   HEAD` against the allowed set only when the feature branch is under review), or accept the flakiness as a review-time
+   check rather than a committed test.
 
-### Should fix
-1. **hooks/useCanvasCursor.ts:122, 170-178** (an older bug, not caused by T7): after the trail has started, each tab switch most
-   likely adds one more render loop. When the tab is hidden, the handler doesn't cancel the rAF callback already in the queue.
-   Browsers pause that callback and run it when the tab comes back, while the handler also starts a new loop. In the
-   simulation, 3 tab switches left 4 loops running at once. Each loop clears the canvas and updates the 12 trails again, so the
-   desktop cost grows with every switch.
-   Fix: store the rAF id (`raf = window.requestAnimationFrame(render)`), and call `cancelAnimationFrame(raf)` where the handler
-   sets `ctx.running = false`. T7 and T7.1 stay unchanged. A simpler option is to delete the handler, because browsers already
-   pause rAF in hidden tabs; then the architect and qa-tester would update T7 and T7.1.
-   Confirm in Chrome first: scroll the laptop out of view, then count rAF calls per second before and after 3 tab switches
-   (expect about 60 before and about 240 after). This needs the user's OK, because spec.md:234 limits this file to T7.
-   Owner: ui-ux-dev.
+4. **`tests/techstack.test.mjs:5-6`** — the file imports `node:path` and `node:child_process`, while spec.md:271 says to
+   use only `node:test`, `node:assert/strict` and `node:fs`. Both are Node built-ins and the file works, so this is a
+   cosmetic deviation from the spec's note. Fix: none needed, or note the deviation in the spec.
 
-### Nice to have
-No new items.
+5. **`tests/techstack.test.mjs:331-362` (AC17)** — this asserts source-level preconditions rather than running
+   `npm run build`, which spec criterion 17 asks for. The comment at lines 327-330 says the real build is the Team Lead's
+   step; I ran it and it passes, so the criterion is satisfied in practice. Fix: keep the test as a proxy but state in the
+   file that `npm run build` is verified separately (it already does, in the comment).
 
-## Re-review 2: T7 revised + intro text
-Scope: the revised T7 in hooks/useCanvasCursor.ts (the handler is deleted), Hero.tsx:201, and the rewritten T7.1 test. This
-section replaces the guard notes in "Re-review" above, and it resolves that section's Should fix 1.
+6. **`lib/techIcons.tsx:217-218`** — the fallback comment still cites `"State Management"`, `"Unit Testing"` and `"JWT"`,
+   which are exactly the concept-only items this feature removed from the stack. The spec forbids changing the `TechIcon`
+   component, so this must not be edited in this feature. Fix: update the comment's examples in a follow-up.
 
-### Verified OK
-- **T7** hooks/useCanvasCursor.ts: the deletion is complete and matches the revised spec. The function and its comment, the
-  `addEventListener('visibilitychange', …)` line and the matching `removeEventListener` line are gone. The diff removes 14 lines,
-  adds none and changes nothing else. No file in app/, hooks/, lib/ or components/ mentions `handleVisibilityChange` or
-  `visibilitychange`. `render`, `ctx.running` and the other listeners are unchanged.
-- I re-ran the scratchpad simulation on the new file (rAF pauses while the tab is hidden). Hiding and showing the tab before the
-  first mouse move throws nothing and draws nothing. The first mouse move starts 1 loop, and after 3 tab switches there is still
-  only 1 loop. The cleanup's `ctx.running = false` makes the queued frame stop without scheduling another, so 0 loops are left,
-  and a mouse move after cleanup draws nothing.
-- An older, harmless gap, no action needed: the cleanup has never removed the `mousemove`, `touchmove` and `touchstart` listeners
-  that `onMousemove` adds on the first move (`c` and `l`). They only update `pos`, and the cleanup runs only when `enabled`
-  changes, because the site has one route.
-- **Hero.tsx:201**: only this line changed, and only the paragraph's text node. The `motion.p` props and the JSX around it are
-  untouched. The text has no `{ } < >` characters, the line endings are unchanged (LF), and the curly apostrophes and the en dash
-  match the old text. One thing to confirm: the paragraph now starts with "I’m …", and the old "Hi!" is gone. Check that this
-  matches the wording the user approved.
-- **tests/smoothness.test.mjs:202-207** (T7.1) matches the revised spec criterion. In comment-stripped code it checks that there
-  is no `visibilitychange` and no `handleVisibilityChange` (two checks, because the case differs). It also checks that the cleanup
-  still has `ctx.running = false`. The `return () => {` pattern finds the useEffect cleanup, because the file has no other
-  `return () => {`. The test isn't vacuous: HEAD and the guard version both contain `visibilitychange`, so both fail it.
-  `node --test` gives 41/41 passing.
+## Resolved during review
 
-### Must fix
-None.
+- **AC16's positive git-status assertions — confirmed as a real bug, and FIXED by qa-tester during this review.**
+  The original `assert.ok(paths.includes(TECH))` and `assert.ok(paths.includes(ICONS))` asserted that the two source files
+  are *currently dirty*, which is only true before the commit. I reproduced the failure in a throwaway clone (`git clone` of
+  the repo into a temp directory, copied the three changed files in, committed them, then ran `node --test
+  tests/techstack.test.mjs` on a clean tree): it failed with
+  `AssertionError: app/components/TechStack.tsx should be modified by this feature`. qa-tester has now dropped the two
+  positive assertions and kept only the "no unexpected file is modified" check, which is the formulation I recommended.
+  **I re-verified the fix in a fresh clean-checkout clone** (same procedure as above, with the corrected test file):
+  `node --test tests/techstack.test.mjs` gives **17/17 passing** on a committed, clean tree, and 58/58 across the whole
+  `tests/` directory in the working tree. The residual repo-wide dirty-state sensitivity of the negative check is recorded as
+  Nice to have 3 below.
 
-### Should fix
-None. Should fix 1 from "Re-review" is resolved by the deletion.
-
-### Nice to have
-No new items. Nice to have 3 from the first review (the `node:path` import) is still open and optional.
+## Accepted limits / no action needed
+- The 13 unused `iconMap` entries are spec-sanctioned (see Nice to have 1).
+- The `React Native` entry uses the React mark, because react-icons 5.5.0 has no `SiReactnative`. The spec explicitly
+  allows this and notes carl-workshop does the same.
+- `next.config.mjs` sets `ignoreBuildErrors: true`, so `npm run build` would not catch a type error. I ran `npx tsc
+  --noEmit` separately: the only error is the pre-existing missing `vaul` module in `components/ui/drawer.tsx`.
+- The `portfolio/` directory in the repo root is a tracked IntelliJ project folder, untouched by this feature.
+- The lowercase-vs-capitalized repo path is a known environment artifact and is not reported as a code defect.

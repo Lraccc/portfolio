@@ -84,3 +84,58 @@
   Rejected: `w-max` with the old 22 s and 28 s, which would be 5-7x faster on desktop.
 - 2026-12-09: User approved T7: `handleVisibilityChange` in `hooks/useCanvasCursor.ts` calls `render()` only once the trail exists (`if (lines.length)`), because showing the tab again before the first mouse move threw "Cannot read properties of undefined (reading 'update')" (an old bug the Team Lead found in Chrome). The idle-stop optimization stays out of scope.
 - 2026-12-09: T7 revised (user approved): delete `handleVisibilityChange` and its `visibilitychange` listener in `hooks/useCanvasCursor.ts`. Browsers already pause requestAnimationFrame in hidden tabs, and the handler caused two old bugs: an exception when the tab was shown before the first mouse move, and one extra render loop per hide and show (Team Lead measured 39 redraws/s after the first move, 132/s after 3 tab switches). Rejected: the first T7's `if (lines.length) render()` guard, which fixes only the exception and keeps code the browser makes unnecessary.
+
+## 2026-12-10: Curated tech stack (fewer, real tools)
+- The user said: "retain the design from portfolio, just the data that you need to modified". So this feature changes only the
+  `techStack` array's data (categories and item strings) plus 7 new `iconMap` entries. The card markup, the grid classes,
+  the section id, the header text and the framer-motion reveal are all unchanged.
+- carl-workshop's chip/pill display was considered and rejected by the user in favour of the portfolio's own cards. The
+  density (4 groups / ~17 items) is copied from carl-workshop; the look is not.
+- This replaces the previous spec.md (smooth scrolling), which was already finished and shipped. The project keeps one
+  active spec per feature.
+- Chosen: 4 categories / 19 items.
+  - Frontend: React, Next.js, TypeScript, Tailwind CSS, Framer Motion, 3js, React Native
+  - Backend: Node.js, NestJS, Express, Spring Boot
+  - Database: Supabase, PostgreSQL
+  - Tooling & Delivery: Git, GitHub, Jest, Vercel, Render, Vite
+- Why these 4 categories: the grid is `lg:grid-cols-4`, so 4 fills one row with no ragged empty cell. Frontend, Backend,
+  Database and Tooling & Delivery cover everything the portfolio's Featured Projects actually ship, including the two
+  non-web projects (CampusEats mobile app, Surplus Fund NestJS backend). Rejected: a separate "Mobile" category — it would
+  hold one item and push the grid to 5 ragged columns; React Native sits under Frontend instead, where carl-workshop puts it.
+  Rejected: keeping "Testing" and "Cloud & DevOps" as separate categories — Jest is the only real test tool he ships, and
+  neither GCP nor Azure appears in any of his project stacks.
+- Dropped as concept-only filler, because they are not tools and had no icon: `State Management`, `Component Design`,
+  `JWT`, `OAuth`, `Sessions / Cookies`, `Role-Based Access (RBAC)`, `Unit Testing`, `Integration Testing`, `API Testing`,
+  `End-to-End Testing`. Each one is either a practice, a protocol or a category of test, not something a visitor can
+  click. The old "Testing" category existed only to hold them.
+- Also dropped as not actually used: `MySQL`, `MongoDB`, `Hibernate` (Java persistence, not in any carl-workshop stack),
+  `Docker`, `Google Cloud Platform`, `Microsoft Azure` (no cloud/Docker in any project stack), `Axios`,
+  `shadcn/ui`, `Figma`, `Canva`, `VS Code + Claude Code`. `TypeScript` was added instead: it is in every carl-workshop
+  stack and in this portfolio.
+- Split `React + Vite` into `React` and `Vite`. He ships both React+Vite SPAs (Kul Joniel, Lola's 80th, Campus Eats) and
+  Next.js apps, and one combined string hid the Vite part while pointing at vitejs.dev for React. `Vite` moved to
+  Tooling & Delivery with the other build/delivery tools. Rejected: keeping `React + Vite` as one entry — it is two tools
+  in one row and its existing iconMap entry points at vitejs.dev, which is wrong for React.
+- New `iconMap` entries (7): `React` (SiReact), `TypeScript` (SiTypescript), `Framer Motion` (SiFramer),
+  `React Native` (SiReact), `Express` (SiExpress), `PostgreSQL` (SiPostgresql), `Jest` (SiJest). All exist in the
+  installed react-icons 5.5.0. Rejected: a new icon package — react-icons is already installed and already covers every
+  tool. React Native uses the React mark because react-icons 5.5.0 has no `SiReactnative`; carl-workshop does the same.
+- Monochrome brands (Next.js, Express) use `text-black dark:text-white`, the pair already used for Next.js in that file.
+- The 12 remaining strings already have `iconMap` keys, so the change adds 7 entries and removes none. `TechIcon` and its
+  plain-text fallback are unchanged, and the unused old entries are left in place (deleting exported-map entries is a
+  separate cleanup).
+- No api-contract change: the site has no backend and no endpoints. The existing api-contract.md documents the 3D model's
+  asset contract from the previous feature and is untouched. The binding item table lives in spec.md.
+- The `icon:` field of each category is data, so the four heroicons change with it (`CodeBracketIcon`, `ServerIcon`,
+  `CircleStackIcon`, `WrenchScrewdriverIcon`). The card that wraps them does not change.
+- 2026-12-10: Tailwind content glob fixed. The reviewer found that `tailwind.config.js` never scanned `./lib/`, so the
+  `text-<colour>` classes in `lib/techIcons.tsx` were never generated and every tech icon rendered in the inherited
+  foreground colour. This is pre-existing (`git log --follow tailwind.config.js` shows `./lib` was never a glob), but it made
+  the spec's colour column dead data. The user approved adding `"./lib/**/*.{ts,tsx}"` to `content`; the spec's "do not touch
+  tailwind.config.js" rule was relaxed for this one line. Backup at `tailwind.config.js.bak`. Verified in the browser: all 19
+  icons now show their brand colour, and the monochrome marks (Next.js, Express, Vercel, 3js, GitHub) flip white in the dark
+  theme and black in the light one.
+- 2026-12-10: spec.md synced to the approved fix, so the spec and the implementation agree. AC16, the Out-of-scope
+  line, the Goal's "not touched" list, the "Must NOT change" list and the api-contract note now all name the one approved
+  Tailwind `content` glob addition instead of forbidding `tailwind.config.js`. No other criterion, the binding table or
+  the rest of the "Must NOT change" list was changed; the 23 criteria keep their numbering and meaning.

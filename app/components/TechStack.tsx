@@ -1,49 +1,29 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { CodeBracketIcon, CpuChipIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon, CloudIcon, PencilSquareIcon, BeakerIcon } from "@heroicons/react/24/outline"
+import { CodeBracketIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline"
 import { TechIcon } from "@/lib/techIcons"
 
 const techStack = [
   {
     category: "Frontend",
     icon: <CodeBracketIcon className="h-6 w-6" />,
-    items: ["React + Vite", "Next.js"]
-  },
-  {
-    category: "Frameworks / Libraries",
-    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
-    items: ["Tailwind CSS", "shadcn/ui", "3js", "Axios", "Hibernate", "State Management", "Component Design"]
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "3js", "React Native"]
   },
   {
     category: "Backend",
     icon: <ServerIcon className="h-6 w-6" />,
-    items: ["Node.js", "NestJS", "Spring Boot", "JWT", "OAuth", "Sessions / Cookies", "Role-Based Access (RBAC)"]
+    items: ["Node.js", "NestJS", "Express", "Spring Boot"]
   },
   {
     category: "Database",
     icon: <CircleStackIcon className="h-6 w-6" />,
-    items: ["MySQL", "MongoDB", "Supabase"]
+    items: ["Supabase", "PostgreSQL"]
   },
   {
-    category: "Testing",
-    icon: <BeakerIcon className="h-6 w-6" />,
-    items: ["Unit Testing", "Integration Testing", "API Testing", "End-to-End Testing"]
-  },
-  {
-    category: "Cloud & DevOps",
-    icon: <CpuChipIcon className="h-6 w-6" />,
-    items: ["Docker", "Google Cloud Platform", "Microsoft Azure"]
-  },
-  {
-    category: "Deployment & Hosting",
-    icon: <CloudIcon className="h-6 w-6" />,
-    items: ["Git", "GitHub", "Vercel", "Render"]
-  },
-  {
-    category: "Design & IDE Tools",
-    icon: <PencilSquareIcon className="h-6 w-6" />,
-    items: ["Figma", "Canva", "VS Code + Claude Code"]
+    category: "Tooling & Delivery",
+    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
+    items: ["Git", "GitHub", "Jest", "Vercel", "Render", "Vite"]
   }
 ]
 

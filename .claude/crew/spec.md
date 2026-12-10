@@ -1,247 +1,293 @@
-# spec: Smooth scrolling, and no laptop dragging on touch screens
+# spec: Curated tech stack (fewer, real tools — data-only change)
 
 ## Goal
-The user's request: "make my portfolio smooth not laggy ... also i want the 3d laptop are not touchable when the screen
-is for mobile phone ... because when they do scroll down it only rotates the 3d laptop instead of actual scroll down."
+The portfolio's Tech Stack section shows 8 categories and about 30 entries, which feels like too much. The user wants
+carl-workshop's density (4 groups, ~17 concrete named tools) but keeps the portfolio's own card design.
 
-1. On touch screens (phones and tablets), a swipe that starts on the 3D laptop scrolls the page. The laptop still turns
-   as the page scrolls. On desktop, dragging the laptop with the mouse still rotates it.
-2. Scrolling is smooth on phones and desktops. This means removing the blur filters that redraw every frame, the React
-   re-render on every scroll event, and the JS and repaint animations that run every frame. It also means shrinking the one
-   oversized texture. The page must look essentially the same; each task says where it can change.
+The user's requests, verbatim:
 
-No new dependencies. `next.config.mjs`, `tailwind.config.js` and `package.json` are not touched. Nothing here costs money.
+1. "hey i want you to check which one is better to display the teck stack on my portfolio from carl-workshop teck i use, i was wandering which one is a good display, because i thought tech stack displayed on my portfolio is too much, while on the carl-workshop its minimalist or direct."
+2. "ok apply the samething to portfolio"
+3. "retain the design from portfolio, just the data that you need to modified.. use the 5 agents models"
+
+Outcome: the section still looks exactly like it does today (same cards, same grid, same animation), but lists 4 categories
+and 19 named tools that Carl actually ships, with no concept-only filler.
+
+**Only the data changes.** The card design, the grid, the section id and the animation are not touched.
+
+No backend, no API routes, no new dependencies. `package.json` and `next.config.mjs` are not touched. The only config
+change is the one approved Tailwind `content` glob addition (`"./lib/**/*.{ts,tsx}"`), approved by the user on
+2026-12-10 after the review found the icon brand colours were never generated.
+Nothing here costs money.
+
+## api-contract
+
+**No change.** This project has no backend and no HTTP endpoints. `.claude/crew/api-contract.md` documents the 3D model's
+asset contract from the previous feature (smooth scrolling); none of it applies to the tech stack, so that file is left
+unchanged. The only data contract for this feature is the binding item table below, which lives in this spec.
+
+**Post-review config change (user-approved 2026-12-10).** The user approved one Tailwind config line after the review:
+adding `"./lib/**/*.{ts,tsx}"` to the `content` globs in `tailwind.config.js`. Why: the glob never scanned `./lib/`, so
+the icon brand colours in `lib/techIcons.tsx` were dead data and every tech icon rendered monochrome. The
+`api-contract.md` file is still unchanged — there is no backend contract to change.
 
 ## User stories
-- As a visitor on a phone or tablet, when I swipe up over the laptop, the page scrolls.
-- As a desktop visitor, I can still drag the laptop with the mouse, and the mouse wheel over it scrolls the page.
-- As any visitor, scrolling from top to bottom feels smooth and the page looks like it did before.
+- As a visitor, the tech stack reads in one glance: 4 groups, ~19 tools, no filler, no vague concepts.
+- As a visitor, every row shows a real brand icon and links to that tool's official site.
+- As Carl, every tool listed is one he actually uses in the portfolio or in carl-workshop projects.
+- As Carl, the section keeps the portfolio's existing look — same cards, same grid, same reveal animation.
+- As a recruiter, the stack shows breadth across frontend, backend, data and delivery, including the mobile app and the
+  NestJS backend that the Featured Projects section already advertises.
 
-## User decisions (2026-12-09)
-- **A1 (look): approved.** T2, T3 and the row-2 bullet of T5 change how a few things are drawn. They should look the same or
-  almost the same, and each task says exactly what can differ.
-- **A2 (scope): approved.** T1 covers every device whose main pointer is a finger, so phones and tablets.
-- **O2 (seamless marquee loop): approved.** It is now part of T5.
-- **O1 (compress the model geometry): declined for now.** See the end of this file.
-- **T7 (cursor trail): approved**, in its revised form (remove the tab-switch handler).
-- **Hero intro text:** the paragraph at `Hero.tsx:201` was replaced with text the user chose. This is a content change
-  only, with no task and no test.
+## Ground truth used
+- carl-workshop `src/data/projects.ts` per-project `stack` arrays (the source of truth for what Carl ships).
+- carl-workshop `src/data/tech.ts` `techGroups` (the density reference: 4 groups / 17 items).
+- Portfolio `app/components/PortfolioGrid.tsx`: real "Mobile App" (CampusEats) and "Backend Development" (Surplus Fund)
+  projects, so backend and mobile tools are justified.
+- This portfolio's own `package.json` and code: Next.js 15, React 19, TypeScript, Tailwind CSS, framer-motion, three.js.
 
-## Tasks (most impact first)
+## The binding table (copy the strings character for character)
 
-### T1. Laptop: no OrbitControls on touch screens (ui-ux-dev). This is the user's bug.
-Root cause: `app/components/Laptop3D.tsx:102-108` mounts drei's `<OrbitControls>`. drei 10.6.1 uses three-stdlib's
-OrbitControls. Its `connect()` sets `touch-action: none` on the canvas wrapper
-(`node_modules/three-stdlib/controls/OrbitControls.js:300`), and one-finger drags become rotation. So the browser never
-scrolls a swipe that starts on the laptop. `enableRotate={false}` would not help, because `connect()` sets
-`touch-action: none` anyway.
+| # | Category | Items, in this exact order |
+|---|----------|--------------------------|
+| 1 | `Frontend` | `React`, `Next.js`, `TypeScript`, `Tailwind CSS`, `Framer Motion`, `3js`, `React Native` |
+| 2 | `Backend` | `Node.js`, `NestJS`, `Express`, `Spring Boot` |
+| 3 | `Database` | `Supabase`, `PostgreSQL` |
+| 4 | `Tooling & Delivery` | `Git`, `GitHub`, `Jest`, `Vercel`, `Render`, `Vite` |
 
-Change: in `Laptop3D()`, render OrbitControls only when the main pointer is a mouse or trackpad. It is the same media query as
-`CursorTrail.tsx:12`. Reading `window` during render is safe, because Laptop3D is loaded with `dynamic(..., { ssr: false })`
-(`Hero.tsx:14`) and never renders on the server.
+Total: 4 categories, 19 items. The category names are rendered uppercase by the existing `h3`
+(`text-base font-extrabold uppercase tracking-wide text-gradient`), so `Tooling & Delivery` displays as
+"TOOLING & DELIVERY". The `&` must be written as `&` in JSX.
+
+The exact `techStack` array to write into `app/components/TechStack.tsx`:
+
 ```tsx
-// Touch screens get no OrbitControls: it sets touch-action: none, so a swipe on the laptop could not scroll the page.
-const hasMouse = window.matchMedia("(pointer: fine)").matches
-...
-{hasMouse && (
-  <OrbitControls ...same props as now... />
-)}
-```
-Use exactly the name `hasMouse` and the query `(pointer: fine)`, because the tests look for them. Keep the OrbitControls props
-unchanged. Do not add `pointerEvents: 'none'` to the Canvas. It is not needed: R3F's own listeners are passive and set no
-touch-action. On desktop it would also stop dragging, because OrbitControls listens on that same wrapper div.
-
-Look: on touch screens the camera stays at the Canvas default `[0, 3, 5]`, looking at the center. OrbitControls used to
-clamp the camera to its 60° `minPolarAngle`, about 1° lower. Nobody should notice the difference.
-
-Acceptance criteria:
-1. (static) `Laptop3D.tsx` contains `matchMedia("(pointer: fine)")`, with either quote style.
-2. (static) `Laptop3D.tsx` has at least one `<OrbitControls`, and every one of them is directly preceded by `hasMouse &&`
-   (an optional `(` may come in between).
-3. (static) The OrbitControls props still include `enableZoom={false}` and `enablePan={false}`.
-4. (browser) In Chrome device mode (for example Pixel 7, touch) after a reload, a swipe that starts on the laptop scrolls the page.
-   The laptop still turns while the page scrolls and keeps its gentle sway. The computed `touch-action` of the canvas's
-   parent div is `auto`.
-5. (browser) On desktop (no device mode), a mouse drag on the laptop still rotates it, and the mouse wheel over it scrolls the page.
-
-### T2. Cards: drop the frosted-glass blur (ui-ux-dev). Needs A1.
-`app/globals.css:138` `.glass-card { @apply bg-card/70 backdrop-blur-xl; }` is on 37 cards (Tech Stack 8, Featured
-Projects 9, Certificates 11, Design Process 3, Timeline 6). Each visible card re-blurs whatever is behind it on every
-frame while the page scrolls, and also while the background glows drift.
-- `app/globals.css:138`: change to `@apply bg-card/70;`. Keep the 70% background and the border line.
-- `app/components/PortfolioGrid.tsx:244`: remove `backdrop-blur` from the category pill.
-- `app/components/PortfolioGrid.tsx:248`: remove `backdrop-blur-sm` from the hover overlay. Both sit over animated GIFs, so
-  they re-blur on every GIF frame.
-- Keep the Header's blur (`Header.tsx:24`). It is one small element.
-
-Look: behind the cards there is only the page background (soft glows at 10% and a grid at 12% opacity). The blur has
-almost nothing to blur, so the cards should look the same. On hover, the project image under the 75% black overlay is no
-longer blurred.
-
-Acceptance criteria:
-1. (static) The `.glass-card { ... }` rule in `app/globals.css` contains no `backdrop-blur` and still contains `bg-card/70`.
-2. (static) `app/components/PortfolioGrid.tsx` contains no `backdrop-blur`.
-3. (static) Of all `.tsx` and `.css` files under `app/`, only `app/components/Header.tsx` contains `backdrop-blur`.
-4. (browser) Compare before and after screenshots in the dark and the light theme for Tech Stack, Featured Projects, Certificates, Design Process
-   and Timeline. The cards look the same.
-
-### T3. Background glows: gradients instead of blur filters (ui-ux-dev). Needs A1.
-`app/components/SiteBackground.tsx:25-37` has 4 blobs of 28-34rem with `blur-3xl` (`filter: blur(64px)`) and the
-infinite `animate-blob` drift. The GPU re-applies a 64px blur to each visible blob on every frame in every section, and on
-phones it works at 2-3x pixel density.
-
-Change: on each blob, replace `rounded-full bg-<color>/10 blur-3xl` with a radial gradient of the same color and opacity:
-`bg-[radial-gradient(closest-side,var(--tw-gradient-stops))] from-<color>/10 from-50%`
-The colors stay as now: `primary`, `blue-500`, `violet-500`, `cyan-500`. The generated CSS was checked with the installed Tailwind
-3.4.17. Keep the position, the size, `animate-blob` and the `animationDelay` values. The drift is a transform, which the
-compositor runs almost for free once there is no filter. Add a one-line comment saying why.
-
-Look: the colors, positions and drift stay the same. Each glow is solid out to half its radius and fades out by its edge,
-so it ends a little closer to its center than the blurred one did. At 10% opacity this is hard to see.
-
-Acceptance criteria:
-1. (static) No `className` in `SiteBackground.tsx` contains a `blur-` class. Comments do not count.
-2. (static) `SiteBackground.tsx` contains `radial-gradient` exactly 4 times and `animate-blob` exactly 4 times.
-3. (static) It contains `from-primary/10`, `from-blue-500/10`, `from-violet-500/10` and `from-cyan-500/10`.
-4. (browser) In the same screenshots as T2, the 4 glows are in the same places with the same colors.
-
-### T4. Laptop: keep the scroll rotation in a ref (ui-ux-dev)
-At `Laptop3D.tsx:43` and `:56`, `setScrollRotation` runs on every scroll event anywhere on the page. Each call re-renders
-Laptop3D and the whole R3F scene, even when the laptop is off-screen.
-
-Change: use `const scrollRotation = useRef(0)`. The existing scroll handler does
-`scrollRotation.current += scrollDelta / 500`. Pass the ref to `LaptopModel` (prop type `RefObject<number>`, line 9),
-which reads `scrollRotation.current` inside `useFrame` (line 21). The behavior is the same. Laptop3D then re-renders only
-when `isVisible` changes.
-
-Acceptance criteria:
-1. (static) `Laptop3D.tsx` contains no `setScrollRotation` and contains `scrollRotation.current +=`.
-2. (static) `Laptop3D.tsx` has exactly one `useState(`, the one for `isVisible`.
-3. (static) The off-screen pause is still there: `frameloop={isVisible ? "always" : "never"}` and `dpr={[1, 1.5]}`.
-4. (browser) Scrolling turns the laptop in the same direction and by the same amount as before.
-
-### T5. Marquee: CSS animation instead of JS, and a seamless loop (ui-ux-dev). A1 and O2 approved.
-At `app/components/Marquee.tsx:12-16` and `:32-36`, two Framer Motion `x` animations run in JavaScript on every frame,
-forever, even off-screen. Row 2 (`:39`) uses `text-gradient-animated`, which repaints 4 copies of `text-9xl` text on every frame.
-Each row is also only as wide as the screen, so `-50%` is half a screen and the row jumps back once per loop.
-- `app/globals.css`: add this after `.animate-float-drift` (line 237), the same pattern as that block:
-  ```css
-  /* Marquee rows: a compositor-run transform instead of Framer Motion's per-frame JS */
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+const techStack = [
+  {
+    category: "Frontend",
+    icon: <CodeBracketIcon className="h-6 w-6" />,
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "3js", "React Native"]
+  },
+  {
+    category: "Backend",
+    icon: <ServerIcon className="h-6 w-6" />,
+    items: ["Node.js", "NestJS", "Express", "Spring Boot"]
+  },
+  {
+    category: "Database",
+    icon: <CircleStackIcon className="h-6 w-6" />,
+    items: ["Supabase", "PostgreSQL"]
+  },
+  {
+    category: "Tooling & Delivery",
+    icon: <WrenchScrewdriverIcon className="h-6 w-6" />,
+    items: ["Git", "GitHub", "Jest", "Vercel", "Render", "Vite"]
   }
-  .animate-marquee { animation: marquee 130s linear infinite; }
-  .animate-marquee-reverse { animation: marquee 155s linear infinite reverse; }
-  ```
-  Also add `.animate-marquee` and `.animate-marquee-reverse` to the `prefers-reduced-motion` list (lines 240-247), like
-  every other animation in the file.
-- `Marquee.tsx`: the rows become plain `div`s with exactly these classes. Row 1 gets
-  `className="flex w-max whitespace-nowrap animate-marquee"`, and row 2 gets
-  `className="flex w-max whitespace-nowrap animate-marquee-reverse"`. `w-max` makes each row as wide as its 4 identical
-  copies, so `-50%` is exactly 2 copies and the loop has no jump. Remove the framer-motion import and `"use client"`, since
-  nothing client-only is left. The directions stay as now: row 1 moves left and row 2 moves right.
-- Row 2 (A1): the span uses `text-gradient` instead of `text-gradient-animated`. Keep the class in globals.css, because
-  `Hero.tsx:39` still uses it.
-
-Speeds: one loop is now 2 copies. At desktop size (`md:text-9xl`) that is 4920 px for row 1 and 4584 px for row 2,
-measured by the Team Lead in Chrome. 130 s and 155 s give about 38 and 30 px/s. That is the middle of today's desktop speeds
-(33-43 and 26-34 px/s at 1440-1912 px wide), and it keeps today's row-2/row-1 speed ratio. On phones (`text-7xl`) the rows
-move about 2.4x faster than today, because today's distance there is half of a narrow screen.
-
-Look: row 2's colors stop shifting and use the site's heading gradient (primary → blue-600), as on "Featured
-Projects". The violet tint goes away. With reduced motion turned on, both rows stand still; today they move anyway.
-
-Acceptance criteria:
-1. (static) `Marquee.tsx` does not match `from "framer-motion"` and contains no `<motion.`.
-2. (static) `Marquee.tsx` contains `className="flex w-max whitespace-nowrap animate-marquee"` exactly once and
-   `className="flex w-max whitespace-nowrap animate-marquee-reverse"` exactly once.
-3. (static) `Marquee.tsx` contains `text-gradient` and does not contain `text-gradient-animated`.
-4. (static) `app/globals.css` has `@keyframes marquee` with `translateX(-50%)`. Its `.animate-marquee` rule contains
-   `marquee 130s linear infinite`, and its `.animate-marquee-reverse` rule contains `marquee 155s linear infinite reverse`.
-5. (static) Both class names are inside the `@media (prefers-reduced-motion: reduce)` block.
-6. (browser) The rows move in the same directions as before, at about today's desktop speed. They never jump when a loop
-   restarts (scrub to a loop's end in DevTools → Animations). With DevTools Rendering → Paint flashing on, the marquee does
-   not flash on every frame.
-
-### T6. Laptop texture: 4096 → 2048 (backend-dev)
-`public/3dImages/laptop/textures/Material.006_baseColor.jpeg` is 4096x4096 (2,537,813 bytes), which takes about 89 MB of GPU memory
-with mipmaps. It is texture 1 in scene.gltf, used by 2 materials as both their color map and their emissive map. Uploading it causes
-a hitch when the laptop first appears, and it puts memory pressure on phones. The other textures are 1024 or smaller.
-
-Change: Python PIL is already installed, so nothing needs installing. Resize the file in place with the same name and format, so
-`scene.gltf` stays unchanged:
-```py
-from PIL import Image
-p = "C:/Projects/portfolio/public/3dImages/laptop/textures/Material.006_baseColor.jpeg"
-Image.open(p).resize((2048, 2048), Image.LANCZOS).save(p, quality=90, subsampling=0)
+]
 ```
-`subsampling=0` keeps the original's full color resolution (4:4:4). A trial run on a copy gave 735,627 bytes and about 22 MB of GPU
-memory. Change no other file in `public/`.
 
-Acceptance criteria:
-1. (static) The file starts with `FF D8` (JPEG), its SOF marker says 2048x2048, and it is at most 1,000,000 bytes.
-2. (static) `scene.gltf` `images[].uri` is exactly `textures/Material_baseColor.png`, `textures/Material.006_baseColor.jpeg`,
-   `textures/Display_baseColor.png`, `textures/Display_normal.png`, and each of those files exists.
-3. (static) `scene.gltf` `buffers[0].byteLength` equals the size of `scene.bin` (6,132,912), so the model was not re-exported.
-4. (browser) At its normal size, the laptop looks as sharp as before (compare before and after Hero screenshots).
+Category icons are part of the data (the `icon:` field), so they change with the data. Use the four heroicons that are
+already imported from `@heroicons/react/24/outline`:
 
-### T7. Cursor trail: remove the tab-switch handler (ui-ux-dev)
-It fixes two old bugs. hooks/useCanvasCursor.ts:168-177 `handleVisibilityChange`:
-(1) throws "Cannot read properties of undefined (reading 'update')" when the tab is hidden and shown again before the first mouse move;
-(2) adds one more render loop on every hide and show after the trail has started, because the frame queued before hiding still runs when the tab is shown. The Team Lead measured 39 trail redraws per second after the first mouse move, and 132 per second after 3 tab switches.
-Browsers already pause requestAnimationFrame in hidden tabs, so the handler is not needed.
+| Category | heroicon |
+|----------|----------|
+| Frontend | `CodeBracketIcon` |
+| Backend | `ServerIcon` |
+| Database | `CircleStackIcon` |
+| Tooling & Delivery | `WrenchScrewdriverIcon` |
 
-Change: delete the `handleVisibilityChange` function and its comment, the `document.addEventListener('visibilitychange', handleVisibilityChange)` line in the effect, and the matching `removeEventListener` line in the cleanup. Nothing else changes. The cleanup still sets `ctx.running = false` and removes the other listeners.
+The import line becomes exactly:
 
-Rejected: the one-line `if (lines.length) render()` guard. It fixes (1) but not (2), and it keeps code that browsers make unnecessary.
+```tsx
+import { CodeBracketIcon, ServerIcon, CircleStackIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline"
+```
 
-Acceptance criteria:
-1. (static) hooks/useCanvasCursor.ts contains no `visibilitychange` and no `handleVisibilityChange`, with comments not counted. The useEffect cleanup still contains `ctx.running = false`.
-2. (browser, Team Lead) Hide and show the tab before the first mouse move: no console exception. After the first mouse move, the trail draws. After 3 more tab switches, the trail's redraw rate stays the same as after the first move (one loop).
+`BeakerIcon`, `CpuChipIcon`, `CloudIcon` and `PencilSquareIcon` are no longer used and must be removed from that import
+(they are not used anywhere else in the file).
 
-## qa-tester
-Write one new file, `tests/smoothness.test.mjs`, with every (static) criterion above. Use only `node:test`, `node:assert/strict` and
-`node:fs`. Normalize CRLF to LF first. Leave the two existing test files as they are. Run everything with bare `node --test`
-(`node --test tests/` fails on Node 24).
-- For JPEG size, walk the segments from byte 2. Each segment is `FF`, a marker byte, then a 2-byte big-endian length. Stop
-  at the first marker from `C0` to `C2`, where the height is at +5 and the width at +7 (big-endian, 2 bytes each).
-- For "a rule contains", slice from the selector to its closing `}`. For the reduced-motion block, slice from
-  `@media (prefers-reduced-motion: reduce)` to the end of that block.
+## New `iconMap` entries (lib/techIcons.tsx)
 
-## Team Lead
-0. Before any change lands, build for production (`npm run build && npm start`) and open it in Chrome. Take the "before" screenshots
-   (T2, T3 and the T6 Hero) and the "before" numbers below.
-1. After the changes: `node --test` passes, `npm run build` passes, there are no console errors, and the (browser) criteria above hold.
-2. Measure with the same settings before and after: Chrome device mode (Pixel 7), CPU 4x slowdown, the page fully loaded and
-   the laptop visible. Run this once to warm up, then 3 times, and report the median.
-   ```js
-   (async () => {
-     const gaps = []; let last = performance.now(), on = true
-     const tick = (t) => { gaps.push(t - last); last = t; if (on) requestAnimationFrame(tick) }
-     requestAnimationFrame(tick)
-     for (let y = 0; y < document.documentElement.scrollHeight; y += 40) {
-       scrollTo({ top: y, behavior: "instant" })
-       await new Promise((r) => requestAnimationFrame(r))
-     }
-     on = false; gaps.sort((a, b) => a - b)
-     console.log({ frames: gaps.length, over25ms: gaps.filter((g) => g > 25).length, p95ms: +gaps[Math.floor(gaps.length * 0.95)].toFixed(1) })
-   })()
-   ```
-   Expected result: fewer frames over 25 ms and a lower p95 after the changes.
+Only these 7 entries are new. The other 12 strings in the table are already keys in `iconMap` and must be reused as they
+are: `Next.js`, `Tailwind CSS`, `3js`, `Node.js`, `NestJS`, `Spring Boot`, `Supabase`, `Git`, `GitHub`, `Vercel`,
+`Render`, `Vite`.
+
+Every new icon component is imported from `react-icons/si` (already the import source in this file). All 7 exist in the
+installed react-icons 5.5.0.
+
+| New key (exact) | react-icons import | icon | Tailwind color class | URL |
+|---|---|---|---|---|
+| `React` | `SiReact` | `SiReact` | `text-cyan-500` | `https://react.dev/` |
+| `TypeScript` | `SiTypescript` | `SiTypescript` | `text-blue-600` | `https://www.typescriptlang.org/` |
+| `Framer Motion` | `SiFramer` | `SiFramer` | `text-blue-500` | `https://www.framer.com/motion/` |
+| `React Native` | `SiReact` | `SiReact` | `text-cyan-500` | `https://reactnative.dev/` |
+| `Express` | `SiExpress` | `SiExpress` | `text-black dark:text-white` | `https://expressjs.com/` |
+| `PostgreSQL` | `SiPostgresql` | `SiPostgresql` | `text-sky-600` | `https://www.postgresql.org/` |
+| `Jest` | `SiJest` | `SiJest` | `text-pink-600` | `https://jestjs.io/` |
+
+Notes for the implementer:
+- `React Native` uses the React mark (`SiReact`) because react-icons 5.5.0 has no `SiReactnative`. This matches
+  carl-workshop, which also uses the React logo for React Native.
+- `Express` and `Next.js` are monochrome marks, so they use the `text-black dark:text-white` pair that `Next.js` already
+  uses in this file.
+- `SiReact` and `SiFramer` are not currently imported in `lib/techIcons.tsx`; `SiTypescript`, `SiExpress`,
+  `SiPostgresql` and `SiJest` are not either. Add all 6 new import names to the existing `from 'react-icons/si'` import
+  block (`SiReact` is used twice: `React` and `React Native`).
+- Do **not** remove the existing `iconMap` entries that this feature no longer uses (`React + Vite`, `MySQL`, `MongoDB`,
+  `Microsoft Azure`, `Google Cloud Platform`, `Docker`, `shadcn/ui`, `Axios`, `Hibernate`, `VS Code`,
+  `VS Code + Claude Code`). `TechIcon` is an exported component; deleting entries is a separate cleanup.
+- The `TechIcon` component itself, including the fallback that renders plain text for an unknown key, does not change.
+
+## Must NOT change (unchanged-design list)
+
+Everything below stays byte-for-byte as it is today in `app/components/TechStack.tsx`:
+
+- The wrapper: `<section id="skills" className="scroll-mt-24 py-20">` (`Header.tsx` links to `#skills`).
+- The heading block: eyebrow `Skills`, `<h2>` with `<span className="text-gradient">Tech Stack</span>`, and the paragraph
+  `Technologies and tools I use to bring ideas to life`.
+- The heading `motion.div`: `initial={{ opacity: 0, y: 20 }}`, `whileInView={{ opacity: 1, y: 0 }}`,
+  `viewport={{ once: true }}`, `transition={{ duration: 0.5 }}`, `className="text-center mb-16"`.
+- The grid: `className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"`.
+- The card: `motion.div` with `key={category.category}`, the same `initial` / `whileInView` / `viewport` props, and
+  `transition={{ duration: 0.5, delay: index * 0.1 }}`, and
+  `className="group glow-card glass-card rounded-2xl p-6"`.
+- The card header row: `className="mb-5 flex items-center gap-3 border-b border-border/60 pb-4"`.
+- The icon box: `className="p-2.5 bg-gradient-to-br from-primary/20 to-blue-500/10 rounded-xl text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"`.
+- The `h3`: `className="text-base font-extrabold uppercase tracking-wide text-gradient"`.
+- The list: `<ol className="space-y-3">`, each `<li className="flex items-center gap-3">`, the number
+  `<span className="w-5 shrink-0 text-sm font-bold text-primary tabular-nums">{i + 1}.</span>`, and
+  `<TechIcon tech={item} className="h-5 w-5 flex-shrink-0" />`.
+- The `"use client"` directive, the `motion` import from `framer-motion`, and the `TechIcon` import from `@/lib/techIcons`.
+- `lib/techIcons.tsx`: the `TechInfo` / `IconMap` types, the `TechIcon` component, the `iconMap` shape, and all 25 existing
+  entries. Only the 7 new entries above are added.
+- No new file, no new dependency, no change to `package.json` or `next.config.mjs`, and no change to any component
+  other than `app/components/TechStack.tsx` and `lib/techIcons.tsx`. The one exception is `tailwind.config.js`, where
+  the user approved a single `content` glob addition (`"./lib/**/*.{ts,tsx}"`) on 2026-12-10 — nothing else in that
+  file changes.
+
+## Acceptance criteria
+
+Every (static) criterion is a string-literal assertion that qa-tester can make with `node:test` + `node:assert/strict` +
+`node:fs`, reading the two source files as text (the existing `tests/*.test.mjs` files do exactly this). Normalize
+CRLF to LF before matching.
+
+### Data
+
+1. (static) `app/components/TechStack.tsx` contains `const techStack = [` and the array has exactly 4 entries: the file
+   contains exactly 4 occurrences of `category:` inside the array, and they are, in order, `Frontend`, `Backend`,
+   `Database`, `Tooling & Delivery`.
+2. (static) The four `items:` arrays match the binding table exactly, in order:
+   `["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "3js", "React Native"]`,
+   `["Node.js", "NestJS", "Express", "Spring Boot"]`,
+   `["Supabase", "PostgreSQL"]`,
+   `["Git", "GitHub", "Jest", "Vercel", "Render", "Vite"]`.
+   (Assert each literal appears once in the file.)
+3. (static) The total number of item strings is 19 (7 + 4 + 2 + 6).
+4. (static) The file contains none of these removed strings: `React + Vite`, `State Management`, `Component Design`,
+   `JWT`, `OAuth`, `Sessions / Cookies`, `Role-Based Access (RBAC)`, `Unit Testing`, `Integration Testing`,
+   `API Testing`, `End-to-End Testing`, `MySQL`, `MongoDB`, `Hibernate`, `Axios`, `Docker`, `Google Cloud Platform`,
+   `Microsoft Azure`, `Figma`, `Canva`, `VS Code`.
+5. (static) The four category names are exactly `Frontend`, `Backend`, `Database`, `Tooling & Delivery` — in
+   particular no category is named `Testing`, `Cloud & DevOps`, `Deployment & Hosting`, `Design & IDE Tools`,
+   `Frameworks / Libraries` or `Mobile`.
+6. (static) The heroicons import line in `TechStack.tsx` imports exactly `CodeBracketIcon`, `ServerIcon`,
+   `CircleStackIcon` and `WrenchScrewdriverIcon`, and contains no `BeakerIcon`, `CpuChipIcon`, `CloudIcon` or
+   `PencilSquareIcon`.
+7. (static) Each category's `icon:` uses the heroicon named in the table above: `CodeBracketIcon` for Frontend,
+   `ServerIcon` for Backend, `CircleStackIcon` for Database, `WrenchScrewdriverIcon` for Tooling & Delivery.
+
+### Icons
+
+8. (static) Every one of the 19 item strings in `TechStack.tsx` is a key in the `iconMap` object in
+   `lib/techIcons.tsx`. (Parse the keys and assert the set of item strings is a subset of the key set. This is the test
+   that catches an item that would silently fall back to plain text.)
+9. (static) `lib/techIcons.tsx` contains each of these 7 new keys exactly once as an `iconMap` key: `React`,
+   `TypeScript`, `Framer Motion`, `React Native`, `Express`, `PostgreSQL`, `Jest`.
+10. (static) Each new entry uses the exact icon component, color class and URL from the table above. Concretely, the file
+    contains `icon: SiTypescript`, `color: 'text-blue-600'`, `url: 'https://www.typescriptlang.org/'`,
+    `icon: SiFramer`, `color: 'text-blue-500'`, `url: 'https://www.framer.com/motion/'`,
+    `icon: SiExpress`, `color: 'text-black dark:text-white'`, `url: 'https://expressjs.com/'`,
+    `icon: SiPostgresql`, `color: 'text-sky-600'`, `url: 'https://www.postgresql.org/'`,
+    `icon: SiJest`, `color: 'text-pink-600'`, `url: 'https://jestjs.io/'`, and for `React` and `React Native`
+    `icon: SiReact` with `color: 'text-cyan-500'` and urls `https://react.dev/` and `https://reactnative.dev/`.
+11. (static) Each new key's `icon:` component is imported in `lib/techIcons.tsx` from `react-icons/si`
+    (`SiReact`, `SiTypescript`, `SiFramer`, `SiExpress`, `SiPostgresql`, `SiJest` all appear in the `from 'react-icons/si'`
+    import block).
+12. (static) Every new icon component exists in the installed react-icons 5.5.0: for each of
+    `SiReact`, `SiTypescript`, `SiFramer`, `SiExpress`, `SiPostgresql`, `SiJest`, the file
+    `node_modules/react-icons/si/index.d.ts` contains `declare const <name>`. (`SiReactnative` must NOT be referenced
+    anywhere in the repo.)
+13. (static) No new dependency: `package.json` still lists `"react-icons": "^5.5.0"` and contains no dependency that was
+    not there before. No import from a package other than `react-icons`, `react-icons/si`, `@/lib/techIcons`,
+    `framer-motion` or `@heroicons/react/24/outline` was added to either file.
+
+### Unchanged design
+
+14. (static) `app/components/TechStack.tsx` still contains, unchanged:
+    `<section id="skills" className="scroll-mt-24 py-20">`,
+    `className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"`,
+    `className="group glow-card glass-card rounded-2xl p-6"`,
+    `className="p-2.5 bg-gradient-to-br from-primary/20 to-blue-500/10 rounded-xl text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"`,
+    `className="text-base font-extrabold uppercase tracking-wide text-gradient"`,
+    `<ol className="space-y-3">`,
+    `<span className="w-5 shrink-0 text-sm font-bold text-primary tabular-nums">{i + 1}.</span>`,
+    `<TechIcon tech={item} className="h-5 w-5 flex-shrink-0" />`,
+    `transition={{ duration: 0.5, delay: index * 0.1 }}`,
+    `transition={{ duration: 0.5 }}`,
+    `className="text-center mb-16"`,
+    `>Skills</span>`, `>Tech Stack</span>`,
+    `Technologies and tools I use to bring ideas to life`.
+15. (static) `lib/techIcons.tsx` still contains the `TechIcon` export, the `iconMap: IconMap` declaration, the
+    `TechInfo` type and the plain-text fallback (`if (!iconInfo)`), and all 25 pre-existing `iconMap` keys
+    (`React + Vite`, `Next.js`, `Node.js`, `Spring Boot`, `NestJS`, `MySQL`, `MongoDB`, `Supabase`, `GitHub`,
+    `Microsoft Azure`, `Google Cloud Platform`, `Docker`, `Vite`, `Tailwind CSS`, `shadcn/ui`, `3js`, `Axios`,
+    `Hibernate`, `Git`, `Vercel`, `Render`, `Figma`, `Canva`, `VS Code`, `VS Code + Claude Code`).
+16. (static) This feature may modify only: `app/components/TechStack.tsx`, `lib/techIcons.tsx`, `tailwind.config.js`
+    (one line: adding `"./lib/**/*.{ts,tsx}"` to the Tailwind `content` globs, approved by the user on 2026-12-10), the
+    crew docs under `.claude/crew/`, and `tests/techstack.test.mjs`. Local `*.bak` backup files (for example
+    `tailwind.config.js.bak`) are explicitly NOT part of the feature and are never committed.
+    (Assertion: every path in the feature's diff is in that set. A local untracked `*.bak` file is allowed by the
+    user's backup-before-editing rule, but it must never be staged or committed — so a `*.bak` path must not appear in
+    the committed diff.)
+17. (static) `npm run build` passes (no unused-import or type error from the removed heroicons).
+
+### Browser
+
+18. (browser) At 1440 px wide, the section shows exactly 4 cards in one row, in this order: FRONTEND, BACKEND, DATABASE,
+    TOOLING & DELIVERY. There is no empty fifth cell and no second row.
+19. (browser) Every one of the 19 rows shows a brand icon to the left of its label (no row falls back to the plain-text
+    span). Each label links to its tool's official site and opens in a new tab.
+20. (browser) In both the dark and the light theme, every icon is visible against the card background, and the monochrome
+    icons (`Next.js`, `Express`) are visible in both themes.
+21. (browser) The section looks like the current design: same card shape, same gradient icon box, same uppercase gradient
+    headings, same numbered list, same fade-up reveal on scroll. The reveal still staggers by `index * 0.1`.
+22. (browser) The Header's "Skills" link still scrolls to the section (`#skills`), and the section is still reachable and
+    identical in the light and dark themes.
+23. (browser) No console errors in the browser console after loading the page.
 
 ## Out of scope
-- Making the cursor trail stop when the mouse is idle (`hooks/useCanvasCursor.ts`). It runs on desktop only and draws 12 thin lines,
-  so it is too small a gain. T7's bug fix is the only change to that file.
-- GIFs: the user chose to keep them, and next/image lazy-loads them.
-- `next.config.mjs` image optimization: it is a config file, and Vercel image optimization can cost money.
-- `textures/Display_baseColor1.png` (923 KB): scene.gltf does not reference it, so it is never downloaded. Deleting it gains
-  no speed.
-- The Hero's rotating role text keeps `text-gradient-animated`. It is one short line.
-- These are already done and stay as they are: the off-screen render pause, dpr [1, 1.5], no shadows, CursorTrail off on touch and
-  reduced motion, the Hero shapes in CSS, and Laptop3D in its own client-only chunk.
+- Changing the card design. The user explicitly rejected carl-workshop's chip/pill display in favour of the portfolio's
+  cards (request 3).
+- Any change to the header text, the paragraph, the grid, the card markup, the numbering or the animation.
+- Adding a filter, a tab, a "see all" toggle, a carousel or any other interaction to the section.
+- Deleting the now-unused `iconMap` entries (`MySQL`, `MongoDB`, `Docker`, `Figma`, `Canva`, `VS Code`,
+  `VS Code + Claude Code`, `shadcn/ui`, `Axios`, `Hibernate`, `Microsoft Azure`, `Google Cloud Platform`,
+  `React + Vite`). `TechIcon` is exported; cleanup is a separate change.
+- Re-adding cloud providers (GCP, Azure), design tools (Figma, Canva), the IDE (VS Code / Claude Code) or the old Java
+  stack (Hibernate, MySQL, MongoDB). Carl's real projects use Supabase and PostgreSQL, and none of the carl-workshop
+  project stacks mention the others.
+- Adding a "Learning" or "Currently learning" category for AWS (he holds AWS Academy certificates, but that is training,
+  not a tool he ships with).
+- Adding a per-category subtitle, a tooltip, a "learn more" link or a count badge.
+- The 3D laptop, the marquee, the certificates and every other section of the site.
+- `package.json`, `next.config.mjs` and `api-contract.md` are not touched. The single Tailwind `content` glob addition
+  is in scope (approved by the user on 2026-12-10, after the reviewer found the icon brand colours were never generated).
 
-## Declined for now
-- **O1:** Compress the laptop's geometry (`scene.bin`, 6.1 MB, 177k triangles) with a one-off tool run,
-  `npx @gltf-transform/cli`. The user declined it on 2026-12-09. It would make the first load on mobile data faster, but it would not
-  change scrolling.
+## Notes for qa-tester
+- Put the new static tests in `tests/techstack.test.mjs`. Use only `node:test`, `node:assert/strict` and `node:fs`.
+- Read the two source files as text, normalize CRLF to LF, then assert on the literals above.
+- To get the item strings for criterion 8, slice the `techStack` array out of `TechStack.tsx` (from `const techStack = [`
+  to the closing `]`) and collect the quoted strings inside each `items: [...]`. To get the `iconMap` keys, slice from
+  `const iconMap: IconMap = {` to its closing `}` and collect the quoted keys that are followed by `: {`.
+- Criterion 12 reads `node_modules/react-icons/si/index.d.ts`. If `node_modules` is missing, skip that one test with a
+  message rather than failing the file.
+- Run everything with bare `node --test` (`node --test tests/` fails on Node 24).
